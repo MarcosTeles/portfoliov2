@@ -1,0 +1,17 @@
+---
+import type { WipItem } from '../../data/wips';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  item: WipItem;
+  lang: Lang;
+}
+
+const { item, lang } = Astro.props;
+---
+
+<article class="flex flex-col gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
+  <span class="type-tag">{item.tag[lang]}</span>
+  <h3 class="type-h4 m-0">{item.title[lang]}</h3>
+  <p class="type-body m-0">{item.summary[lang]}</p>
+</article>

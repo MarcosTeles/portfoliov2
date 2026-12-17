@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="4:5 Mobile Portrait Preview Placeholder">
+  <rect width="800" height="1000" fill="#eeedec"/>
+  <rect x="40" y="48" width="720" height="904" rx="20" fill="#fafaf9" stroke="#d6d3d1" stroke-width="2"/>
+  <rect x="84" y="108" width="220" height="18" rx="9" fill="#1d4ed8" fill-opacity="0.25"/>
+  <rect x="84" y="152" width="540" height="32" rx="8" fill="#0f172a" fill-opacity="0.16"/>
+  <rect x="84" y="208" width="460" height="18" rx="9" fill="#334155" fill-opacity="0.12"/>
+  <rect x="84" y="284" width="632" height="240" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="84" y="556" width="632" height="220" rx="14" fill="#f5f5f4" stroke="#e7e5e4" stroke-width="2"/>
+  <text x="400" y="868" text-anchor="middle" font-family="ui-monospace, monospace" font-size="24" font-weight="600" fill="#475569">MOBILE DEDICATED · 4:5</text>
+</svg>

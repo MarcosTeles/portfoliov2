@@ -1,0 +1,21 @@
+---
+interface Props {
+  chapterId?: string;
+  items: Array<{ value: string; label: string }>;
+}
+
+const { chapterId, items } = Astro.props;
+---
+
+<section id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-8">
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    {
+      items.map((metric) => (
+        <div class="flex flex-col gap-1 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
+          <span class="type-kpi text-[var(--text-accent)]">{metric.value}</span>
+          <span class="type-body">{metric.label}</span>
+        </div>
+      ))
+    }
+  </div>
+</section>

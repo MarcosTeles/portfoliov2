@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Before Comparison 16:10 Placeholder">
+  <rect width="1200" height="750" fill="#f5f5f4"/>
+  <rect x="48" y="48" width="1104" height="654" rx="16" fill="#eeedec" stroke="#d6d3d1" stroke-width="2" stroke-dasharray="10 8"/>
+  <rect x="108" y="120" width="984" height="56" rx="8" fill="#d6d3d1" fill-opacity="0.45"/>
+  <rect x="108" y="204" width="460" height="260" rx="8" fill="#fafaf9" stroke="#d6d3d1" stroke-width="2"/>
+  <rect x="600" y="204" width="492" height="260" rx="8" fill="#fafaf9" stroke="#d6d3d1" stroke-width="2"/>
+  <text x="600" y="575" text-anchor="middle" font-family="ui-monospace, monospace" font-size="22" font-weight="600" fill="#475569">BEFORE STATE · LEGACY FLOW 16:10</text>
+</svg>

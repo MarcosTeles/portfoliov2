@@ -1,0 +1,55 @@
+---
+import type { CaseItem } from '../../data/cases';
+import { getUi, type Lang } from '../../i18n/ui';
+import DecisionCard from '../ui/DecisionCard.astro';
+
+interface Props {
+  item: CaseItem;
+  lang: Lang;
+}
+
+const { item, lang } = Astro.props;
+const ui = getUi(lang);
+const { result, constraint, decision } = item.decisionStrip;
+---
+
+<section class="axis-container pt-3">
+  {/* Row 1: 2 Columns (Title + Lead | Context & Role) — Open editorial layout, no outer card or dividers */}
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8">
+    <div class="flex flex-col gap-3 md:col-span-8">
+      <span class="type-eyebrow">{item.eyebrow[lang]}</span>
+      <h1 class="type-display m-0">{item.title[lang]}</h1>
+      <p class="type-lead m-0">{item.summary[lang]}</p>
+    </div>
+
+    <aside class="flex flex-col gap-2 pt-1 md:col-span-4">
+      <span class="type-eyebrow text-[var(--text-muted)]">{ui.cases.roleContextLabel}</span>
+      <ul class="m-0 flex list-none flex-col gap-1.5 p-0">
+        {item.roleScope[lang].map((line) => <li class="type-body">{line}</li>)}
+      </ul>
+    </aside>
+  </div>
+
+  {/* Row 2: 3 Columns (Resultado + Restrição + Decisão) */}
+  <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+    <DecisionCard
+      eyebrow={ui.cases.resultLabel}
+      headline={result.headline}
+      body={result.body[lang]}
+      emphasis="accent"
+      kpiStyle={true}
+    />
+    <DecisionCard
+      eyebrow={ui.cases.constraintLabel}
+      headline={constraint.headline[lang]}
+      body={constraint.body[lang]}
+      emphasis="neutral"
+    />
+    <DecisionCard
+      eyebrow={ui.cases.decisionLabel}
+      headline={decision.headline[lang]}
+      body={decision.body[lang]}
+      emphasis="accent"
+    />
+  </div>
+</section>

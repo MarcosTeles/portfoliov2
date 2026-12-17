@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CaseOpening from '../../../components/blocks/CaseOpening.astro';
+import StickyChapterBar from '../../../components/blocks/StickyChapterBar.astro';
+import EditorialProse from '../../../components/blocks/EditorialProse.astro';
+import ResponsiveMedia from '../../../components/blocks/ResponsiveMedia.astro';
+import TradeoffCallout from '../../../components/blocks/TradeoffCallout.astro';
+import MetricsStrip from '../../../components/blocks/MetricsStrip.astro';
+import BeforeAfterCompare from '../../../components/blocks/BeforeAfterCompare.astro';
+import OptionalDivider from '../../../components/ui/OptionalDivider.astro';
+import { LANGUAGES, getUi, type Lang } from '../../../i18n/ui';
+import { getPublishedCases } from '../../../config/releases';
+import type { CaseItem } from '../../../data/cases';
+
+export function getStaticPaths() {
+  const published = getPublishedCases();
+  return LANGUAGES.flatMap((lang) =>
+    published.map((item) => ({
+      params: { lang, slug: item.slug },
+      props: { item },
+    }))
+  );
+}
+
+interface Props {
+  item: CaseItem;
+}
+
+const lang = (Astro.params.lang as Lang) || 'pt';
+const { item } = Astro.props;
+const ui = getUi(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${item.title[lang]} · Marcos Teles`}
+  description={item.summary[lang]}
+  currentPath={`/${lang}/cases/${item.slug}/`}
+  showBack={true}
+>
+  <article data-case-slug={item.slug}>
+    {/* Bloco 1: Abertura 2x3 (padding-top 12px na axis-container) */}
+    <CaseOpening item={item} lang={lang} />
+
+    {/* Submenu Sticky posicionado abaixo do TL;DR / Abertura */}
+    <StickyChapterBar chapters={item.chapters} lang={lang} />
+
+    {/* Composições Modulares (Blocos 2 a 6 + Divisória opcional) */}
+    {
+      item.blocks.map((block) => {
+        if (block.type === 'prose') {
+          return (
+            <EditorialProse
+              chapterId={block.chapterId}
+              eyebrow={block.eyebrow?.[lang]}
+              heading={block.heading[lang]}
+              paragraphs={block.paragraphs[lang]}
+              lang={lang}
+            />
+          );
+        }
+        if (block.type === 'media') {
+          return (
+            <ResponsiveMedia
+              chapterId={block.chapterId}
+              desktopSrc={block.desktopSrc}
+              mobileSrc={block.mobileSrc}
+              alt={block.alt[lang]}
+              caption={block.caption?.[lang]}
+            />
+          );
+        }
+        if (block.type === 'tradeoff') {
+          return (
+            <TradeoffCallout
+              chapterId={block.chapterId}
+              eyebrow={block.eyebrow[lang]}
+              title={block.title[lang]}
+              body={block.body[lang]}
+            />
+          );
+        }
+        if (block.type === 'metrics') {
+          return (
+            <MetricsStrip
+              chapterId={block.chapterId}
+              items={block.items.map((m) => ({ value: m.value, label: m.label[lang] }))}
+            />
+          );
+        }
+        if (block.type === 'compare') {
+          return (
+            <BeforeAfterCompare
+              chapterId={block.chapterId}
+              title={block.title[lang]}
+              beforeLabel={ui.cases.beforeLabel}
+              afterLabel={ui.cases.afterLabel}
+              beforeDesktopSrc={block.beforeDesktopSrc}
+              beforeMobileSrc={block.beforeMobileSrc}
+              beforeCaption={block.beforeCaption[lang]}
+              afterDesktopSrc={block.afterDesktopSrc}
+              afterMobileSrc={block.afterMobileSrc}
+              afterCaption={block.afterCaption[lang]}
+            />
+          );
+        }
+        if (block.type === 'divider') {
+          return (
+            <div class="axis-container">
+              <OptionalDivider />
+            </div>
+          );
+        }
+        return null;
+      })
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { trackCaseOpened, trackScrollDepth } from '../../../lib/analytics';
+
+  const article = document.querySelector<HTMLElement>('[data-case-slug]');
+  const slug = article?.dataset.caseSlug;
+  const lang = (document.body.dataset.lang === 'en' ? 'en' : 'pt') as 'pt' | 'en';
+
+  if (slug) {
+    trackCaseOpened(slug, lang);
+
+    const thresholds = [25, 50, 75, 100] as const;
+    const fired = new Set<number>();
+
+    const checkDepth = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) return;
+      const pct = Math.min(100, Math.round((window.scrollY / docHeight) * 100));
+      for (const t of thresholds) {
+        if (pct >= t && !fired.has(t)) {
+          fired.add(t);
+          trackScrollDepth(slug, t);
+        }
+      }
+    };
+
+    window.addEventListener('scroll', checkDepth, { passive: true });
+  }
+</script>

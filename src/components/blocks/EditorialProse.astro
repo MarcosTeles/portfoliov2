@@ -1,0 +1,21 @@
+---
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  chapterId?: string;
+  eyebrow?: string;
+  heading: string;
+  paragraphs: string[];
+  lang?: Lang;
+}
+
+const { chapterId, eyebrow, heading, paragraphs } = Astro.props;
+---
+
+<section id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-8">
+  <div class="max-w-[68ch] space-y-3">
+    {eyebrow && <span class="type-eyebrow block">{eyebrow}</span>}
+    <h2 class="type-h2 m-0">{heading}</h2>
+    {paragraphs.map((paragraph) => <p class="type-body m-0">{paragraph}</p>)}
+  </div>
+</section>

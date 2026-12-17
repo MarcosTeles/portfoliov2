@@ -1,0 +1,44 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  id?: string;
+  download?: boolean | string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  type = 'button',
+  class: className = '',
+  id,
+  download,
+  ...rest
+} = Astro.props;
+
+const baseStyles =
+  'type-ui inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-pill)] px-6 py-3 no-underline transition-colors cursor-pointer';
+
+const variantStyles: Record<'primary' | 'secondary' | 'ghost', string> = {
+  primary:
+    'bg-[var(--bg-inverse)] text-[var(--text-inverse)] border border-transparent hover:ring-2 hover:ring-[var(--border-accent)]',
+  secondary:
+    'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-default)] hover:bg-[var(--bg-subtle)] hover:border-[var(--border-strong)]',
+  ghost:
+    'bg-transparent text-[var(--text-secondary)] border border-transparent px-3 hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]',
+};
+---
+
+{
+  href ? (
+    <a id={id} href={href} download={download} class:list={[baseStyles, variantStyles[variant], className]} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button id={id} type={type} class:list={[baseStyles, variantStyles[variant], className]} {...rest}>
+      <slot />
+    </button>
+  )
+}

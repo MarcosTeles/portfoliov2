@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { LANGUAGES, getUi, type Lang } from '../../i18n/ui';
+import { getResumeData } from '../../data/resume';
+import { getPublishedCaseBySlug } from '../../config/releases';
+
+export function getStaticPaths() {
+  return LANGUAGES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = (Astro.params.lang as Lang) || 'pt';
+const ui = getUi(lang);
+const resume = getResumeData(lang);
+
+function getAttachedCases(slugs?: string[]) {
+  return (slugs || [])
+    .map((slug) => getPublishedCaseBySlug(slug))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+}
+---
+
+<BaseLayout lang={lang} title={`${ui.nav.resume} · Marcos Teles`} currentPath={`/${lang}/resume/`} showBack={true}>
+  <article class="axis-container pt-6 md:pt-8">
+    {/* Header do Currículo */}
+    <header class="flex flex-col justify-between gap-6 border-b border-[var(--border-default)] pb-8 md:flex-row md:items-end">
+      <div class="space-y-2">
+        <span class="type-eyebrow block">{ui.resume.eyebrow}</span>
+        <h1 class="type-display m-0">{ui.resume.title}</h1>
+        <p class="type-h4 m-0 text-[var(--text-secondary)]">{ui.resume.roleSubtitle}</p>
+        <p class="type-tag m-0 pt-1">{ui.resume.locationLine}</p>
+      </div>
+
+      <div class="no-print shrink-0">
+        <Button id="resume-pdf-btn" variant="primary">
+          <span>{ui.resume.downloadPdf}</span>
+        </Button>
+      </div>
+    </header>
+
+    {/* Resumo Profissional */}
+    <section class="max-w-[72ch] space-y-3 pt-8">
+      <h2 class="type-eyebrow m-0">{ui.resume.summaryTitle}</h2>
+      <p class="type-body m-0">{resume.summary}</p>
+    </section>
+
+    {/* Experiência Profissional */}
+    <section class="space-y-6 pt-10">
+      <h2 class="type-eyebrow m-0">{ui.resume.experienceTitle}</h2>
+
+      <div class="flex flex-col gap-8">
+        {
+          resume.experiences.map((exp) => {
+            const attachedCases = getAttachedCases(exp.attachedCaseSlugs);
+
+            return (
+              <section class="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 md:p-6">
+                <div class="flex flex-col justify-between gap-2 md:flex-row md:items-baseline">
+                  <div>
+                    <h3 class="type-h3 m-0">{exp.role}</h3>
+                    <p class="type-lead m-0">{exp.company}</p>
+                  </div>
+                  <span class="type-tag tabular-nums shrink-0">{exp.period}</span>
+                </div>
+
+                <p class="type-body m-0 mt-3 italic text-[var(--text-muted)]">{exp.context}</p>
+
+                {exp.ndaRestricted && (
+                  <p class="type-tag m-0 mt-2 inline-block rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-1">
+                    {ui.resume.ndaBadge}
+                  </p>
+                )}
+
+                <ul class="mt-4 space-y-2 pl-5">
+                  {exp.bullets.map((bullet) => (
+                    <li class="type-body">{bullet}</li>
+                  ))}
+                </ul>
+
+                {attachedCases.length > 0 && (
+                  <div class="no-print mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--border-default)] pt-4">
+                    <span class="type-tag">{ui.resume.attachedCasesLabel}</span>
+                    {attachedCases.map((cs) => (
+                      <a
+                        href={`/${lang}/cases/${cs.slug}/`}
+                        class="type-tag inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] border border-[var(--border-accent)] bg-[var(--bg-accent-soft)] px-3 py-1 text-[var(--text-accent)] no-underline hover:underline"
+                      >
+                        <span>{cs.title[lang]}</span>
+                        <Icon name="arrow-right" size={14} />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </section>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    {/* Competências & Formação */}
+    <section class="grid grid-cols-1 gap-8 pt-10 md:grid-cols-12">
+      <div class="space-y-4 md:col-span-7">
+        <h2 class="type-eyebrow m-0">{ui.resume.skillsTitle}</h2>
+        <div class="space-y-4">
+          {
+            resume.skillGroups.map((group) => (
+              <div class="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
+                <h3 class="type-h4 m-0">{group.label}</h3>
+                <p class="type-body m-0 mt-1">{group.items}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="space-y-6 md:col-span-5">
+        <div class="space-y-3">
+          <h2 class="type-eyebrow m-0">{ui.resume.educationTitle}</h2>
+          <ul class="m-0 flex list-none flex-col gap-3 p-0">
+            {
+              resume.education.map((edu) => (
+                <li class="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
+                  <p class="type-h4 m-0">{edu.title}</p>
+                  <p class="type-body m-0 mt-1">{edu.institution}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="type-eyebrow m-0">{ui.resume.languagesTitle}</h2>
+          <div class="flex flex-wrap gap-2">
+            {
+              resume.languages.map((langItem) => (
+                <span class="type-tag rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-1.5 text-[var(--text-primary)]">
+                  {langItem}
+                </span>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<script>
+  import { trackResumePdfDownloaded } from '../../lib/analytics';
+
+  const btn = document.getElementById('resume-pdf-btn');
+  const lang = (document.body.dataset.lang === 'en' ? 'en' : 'pt') as 'pt' | 'en';
+  btn?.addEventListener('click', () => {
+    trackResumePdfDownloaded(lang);
+    window.print();
+  });
+</script>

@@ -1,0 +1,103 @@
+---
+import type { ChapterMeta } from '../../data/cases';
+import { getUi, type Lang } from '../../i18n/ui';
+
+interface Props {
+  chapters: ChapterMeta[];
+  lang: Lang;
+}
+
+const { chapters, lang } = Astro.props;
+const ui = getUi(lang);
+---
+
+{
+  chapters.length > 0 && (
+    <div class="sticky top-[64px] z-20 mt-6 bg-[var(--bg-canvas)]/95 py-3 backdrop-blur-sm md:top-[72px]">
+      <div class="axis-container">
+        <nav
+          data-scrollspy-nav
+          aria-label={ui.cases.chaptersNavLabel}
+          class="scrollspy-nav inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-1.5"
+        >
+          {chapters.map((chapter, idx) => (
+            <a
+              href={`#${chapter.id}`}
+              aria-current={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'scrollspy-link type-tag shrink-0 rounded-[var(--radius-pill)] px-3 py-1.5 no-underline transition-colors',
+                idx === 0 && 'target-current',
+              ]}
+            >
+              {chapter.label[lang]}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .scrollspy-nav {
+    scroll-target-group: auto;
+    scrollbar-width: none;
+  }
+
+  .scrollspy-link {
+    color: var(--text-muted);
+    background: transparent;
+  }
+
+  .scrollspy-link:hover {
+    color: var(--text-primary);
+  }
+
+  .scrollspy-link:is(:target-current, .target-current) {
+    background: var(--bg-inverse);
+    color: var(--text-inverse);
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-scrollspy-nav]');
+  if (nav) {
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+    const supportsScrollTargetGroup = CSS.supports('scroll-target-group: auto');
+
+    if (supportsScrollTargetGroup) {
+      const syncAriaCurrent = () => {
+        const active = nav.querySelector('a:target-current');
+        links.forEach((link) => {
+          link.setAttribute('aria-current', link === active ? 'true' : 'false');
+        });
+      };
+      syncAriaCurrent();
+      document.addEventListener('scrollend', syncAriaCurrent);
+    } else {
+      const sectionIds = links.map((l) => l.getAttribute('href')?.slice(1)).filter(Boolean) as string[];
+      const sections = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => Boolean(el));
+
+      if (sections.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                links.forEach((link) => {
+                  const isActive = link.getAttribute('href') === `#${id}`;
+                  link.classList.toggle('target-current', isActive);
+                  link.setAttribute('aria-current', isActive ? 'true' : 'false');
+                });
+              }
+            });
+          },
+          { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+    }
+  }
+</script>

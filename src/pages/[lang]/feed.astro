@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LANGUAGES, getUi, type Lang } from '../../i18n/ui';
+import { getPublishedFeed, isFeedPublished } from '../../config/releases';
+import { PERSONAS, type PersonaHandle } from '../../data/feed';
+
+export function getStaticPaths() {
+  if (!isFeedPublished()) return [];
+  return LANGUAGES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = (Astro.params.lang as Lang) || 'pt';
+const ui = getUi(lang);
+const posts = getPublishedFeed();
+const personaHandles = Object.keys(PERSONAS) as PersonaHandle[];
+---
+
+<BaseLayout lang={lang} title={`${ui.feed.title} · Marcos Teles`} currentPath={`/${lang}/feed/`} showBack={true}>
+  <section class="axis-container space-y-6 pt-8">
+    <div class="max-w-[68ch] space-y-2">
+      <span class="type-eyebrow block">{ui.feed.eyebrow}</span>
+      <h1 class="type-display m-0">{ui.feed.title}</h1>
+      <p class="type-lead m-0">{ui.feed.subtitle}</p>
+    </div>
+
+    {/* Filtro por Persona */}
+    <div class="flex flex-wrap gap-2" role="group" aria-label={ui.feed.title}>
+      <button
+        type="button"
+        data-feed-filter="all"
+        aria-pressed="true"
+        class="feed-filter-btn type-tag cursor-pointer rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-inverse)] px-3.5 py-1.5 text-[var(--text-inverse)]"
+      >
+        {ui.feed.allFilter}
+      </button>
+      {
+        personaHandles.map((handle) => (
+          <button
+            type="button"
+            data-feed-filter={handle}
+            aria-pressed="false"
+            class="feed-filter-btn type-tag cursor-pointer rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+          >
+            {PERSONAS[handle].at} · {PERSONAS[handle].role[lang]}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="flex max-w-[68ch] flex-col gap-4 pt-2" data-feed-list>
+      {
+        posts.map((post) => {
+          const p = PERSONAS[post.persona];
+          return (
+            <article
+              data-post-persona={post.persona}
+              class="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="type-ui text-[var(--text-primary)]">{p.displayName}</span>
+                  <span class="type-tag text-[var(--text-accent)]">{p.at}</span>
+                </div>
+                <span class="type-tag tabular-nums">{post.topic[lang]} · {post.date}</span>
+              </div>
+              <p class="type-body m-0">{post.body[lang]}</p>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-feed-filter]');
+  const posts = document.querySelectorAll<HTMLElement>('[data-post-persona]');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.feedFilter || 'all';
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('bg-[var(--bg-inverse)]', active);
+        b.classList.toggle('text-[var(--text-inverse)]', active);
+        b.classList.toggle('bg-[var(--bg-surface)]', !active);
+        b.classList.toggle('text-[var(--text-muted)]', !active);
+      });
+
+      posts.forEach((post) => {
+        const match = filter === 'all' || post.dataset.postPersona === filter;
+        post.hidden = !match;
+      });
+    });
+  });
+</script>

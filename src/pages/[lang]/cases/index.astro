@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CaseCard from '../../../components/ui/CaseCard.astro';
+import { LANGUAGES, getUi, type Lang } from '../../../i18n/ui';
+import { getPublishedCases, shouldShowAllCasesButton } from '../../../config/releases';
+
+export function getStaticPaths() {
+  if (!shouldShowAllCasesButton()) return [];
+  return LANGUAGES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = (Astro.params.lang as Lang) || 'pt';
+const ui = getUi(lang);
+const cases = getPublishedCases();
+---
+
+<BaseLayout lang={lang} title={`${ui.cases.allTitle} · Marcos Teles`} currentPath={`/${lang}/cases/`} showBack={true}>
+  <section class="axis-container space-y-6 pt-8">
+    <div class="space-y-2">
+      <span class="type-eyebrow block">{ui.nav.cases}</span>
+      <h1 class="type-display m-0">{ui.cases.allTitle}</h1>
+      <p class="type-lead m-0">{ui.cases.allSubtitle}</p>
+    </div>
+
+    <div class="flex flex-col gap-6 pt-2">
+      {cases.map((item) => <CaseCard item={item} lang={lang} />)}
+    </div>
+  </section>
+</BaseLayout>

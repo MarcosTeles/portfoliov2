@@ -1,0 +1,95 @@
+---
+export type IconName = 'menu' | 'close' | 'sun' | 'moon' | 'arrow-left' | 'arrow-right' | 'chevron-left' | 'chevron-right' | 'pause' | 'play';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className = '' } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  class:list={['shrink-0', className]}
+>
+  {
+    name === 'menu' && (
+      <>
+        <path d="M4 7H20" />
+        <path d="M4 12H20" />
+        <path d="M4 17H20" />
+      </>
+    )
+  }
+  {
+    name === 'close' && (
+      <>
+        <path d="M6 6L18 18" />
+        <path d="M18 6L6 18" />
+      </>
+    )
+  }
+  {
+    name === 'sun' && (
+      <>
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2V4" />
+        <path d="M12 20V22" />
+        <path d="M4.93 4.93L6.34 6.34" />
+        <path d="M17.66 17.66L19.07 19.07" />
+        <path d="M2 12H4" />
+        <path d="M20 12H22" />
+        <path d="M6.34 17.66L4.93 19.07" />
+        <path d="M19.07 4.93L17.66 6.34" />
+      </>
+    )
+  }
+  {
+    name === 'moon' && (
+      <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.5 6.5 0 0 0 11 11Z" />
+    )
+  }
+  {
+    name === 'arrow-left' && (
+      <>
+        <path d="M19 12H5" />
+        <path d="M11 18L5 12L11 6" />
+      </>
+    )
+  }
+  {
+    name === 'arrow-right' && (
+      <>
+        <path d="M5 12H19" />
+        <path d="M13 6L19 12L13 18" />
+      </>
+    )
+  }
+  {
+    name === 'chevron-left' && <path d="M15 18L9 12L15 6" />
+  }
+  {
+    name === 'chevron-right' && <path d="M9 18L15 12L9 6" />
+  }
+  {
+    name === 'pause' && (
+      <>
+        <path d="M9 5V19" />
+        <path d="M15 5V19" />
+      </>
+    )
+  }
+  {
+    name === 'play' && <polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none" />
+  }
+</svg>

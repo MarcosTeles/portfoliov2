@@ -1,0 +1,67 @@
+---
+interface Props {
+  chapterId?: string;
+  title: string;
+  beforeLabel: string;
+  afterLabel: string;
+  beforeDesktopSrc: string;
+  beforeMobileSrc: string;
+  beforeCaption: string;
+  afterDesktopSrc: string;
+  afterMobileSrc: string;
+  afterCaption: string;
+}
+
+const {
+  chapterId,
+  title,
+  beforeLabel,
+  afterLabel,
+  beforeDesktopSrc,
+  beforeMobileSrc,
+  beforeCaption,
+  afterDesktopSrc,
+  afterMobileSrc,
+  afterCaption,
+} = Astro.props;
+---
+
+<section id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-8">
+  <h3 class="type-h3 m-0 mb-4">{title}</h3>
+
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <figure class="m-0 flex flex-col gap-2">
+      <span class="type-eyebrow text-[var(--text-muted)]">{beforeLabel}</span>
+      <div class="-mx-4 overflow-hidden border-y border-[var(--border-default)] bg-[var(--bg-subtle)] md:mx-0 md:rounded-[var(--radius-sm)] md:border">
+        <picture>
+          <source media="(max-width: 767px)" srcset={beforeMobileSrc} />
+          <img
+            src={beforeDesktopSrc}
+            alt={beforeCaption}
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/5] w-full object-cover md:aspect-[16/10]"
+          />
+        </picture>
+      </div>
+      <figcaption class="type-body m-0">{beforeCaption}</figcaption>
+    </figure>
+
+    <figure class="m-0 flex flex-col gap-2">
+      <span class="type-eyebrow text-[var(--text-accent)]">{afterLabel}</span>
+      <div class="-mx-4 overflow-hidden border-y border-[var(--border-accent)] bg-[var(--bg-subtle)] md:mx-0 md:rounded-[var(--radius-sm)] md:border">
+        <picture>
+          <source media="(max-width: 767px)" srcset={afterMobileSrc} />
+          <img
+            src={afterDesktopSrc}
+            alt={afterCaption}
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/5] w-full object-cover md:aspect-[16/10]"
+          />
+        </picture>
+      </div>
+      <figcaption class="type-body m-0">{afterCaption}</figcaption>
+    </figure>
+  </div>
+</section>

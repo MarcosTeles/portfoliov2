@@ -1,0 +1,87 @@
+---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans/700.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '../styles/global.css';
+
+import NavHeader from '../components/NavHeader.astro';
+import MobileDrawer from '../components/MobileDrawer.astro';
+import { getUi, getAlternatePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  currentPath: string;
+  showBack?: boolean;
+  backHref?: string;
+}
+
+const { lang, title, description, currentPath, showBack = false, backHref } = Astro.props;
+const ui = getUi(lang);
+const resolvedTitle = title ?? ui.siteTitle;
+const resolvedDescription = description ?? ui.siteDescription;
+const htmlLang = lang === 'pt' ? 'pt-BR' : 'en-US';
+const ptUrl = new URL(getAlternatePath(currentPath, 'pt'), Astro.site).toString();
+const enUrl = new URL(getAlternatePath(currentPath, 'en'), Astro.site).toString();
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var s = localStorage.getItem('color-scheme');
+        if (s === 'light' || s === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+      } catch (e) {}
+    </script>
+    <title>{resolvedTitle}</title>
+    <meta name="description" content={resolvedDescription} />
+    <link rel="alternate" hreflang="pt-BR" href={ptUrl} />
+    <link rel="alternate" hreflang="en-US" href={enUrl} />
+  </head>
+  <body data-lang={lang}>
+    <a href="#main-content" class="skip-link">{ui.skipToContent}</a>
+
+    <NavHeader lang={lang} currentPath={currentPath} showBack={showBack} backHref={backHref} />
+
+    <main id="main-content" class="flex-1 pb-16">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[var(--border-default)] bg-[var(--bg-surface)] py-8">
+      <div class="axis-container flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+        <p class="type-body m-0 text-[var(--text-secondary)]">{ui.footer.availability}</p>
+        <p class="type-tag m-0 text-[var(--text-muted)]">{ui.footer.copyright}</p>
+      </div>
+    </footer>
+
+    <MobileDrawer lang={lang} currentPath={currentPath} />
+
+    <script>
+      import { initThemeControls } from '../lib/theme';
+      import { initAnalytics, trackLanguageSwitched } from '../lib/analytics';
+
+      initThemeControls();
+      initAnalytics();
+
+      const currentLang = (document.body.dataset.lang === 'en' ? 'en' : 'pt') as 'pt' | 'en';
+      document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((anchor) => {
+        anchor.addEventListener('click', () => {
+          const targetLang = anchor.dataset.langSwitch === 'en' ? 'en' : 'pt';
+          try {
+            localStorage.setItem('mt_lang', targetLang);
+          } catch {}
+          trackLanguageSwitched(currentLang, targetLang, window.location.pathname);
+        });
+      });
+    </script>
+  </body>
+</html>

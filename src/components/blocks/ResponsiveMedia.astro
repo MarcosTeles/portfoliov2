@@ -1,0 +1,28 @@
+---
+interface Props {
+  chapterId?: string;
+  desktopSrc: string;
+  mobileSrc: string;
+  alt: string;
+  caption?: string;
+}
+
+const { chapterId, desktopSrc, mobileSrc, alt, caption } = Astro.props;
+---
+
+<figure id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-6 m-0">
+  {/* Mobile: 4:5 edge-to-edge full bleed without horizontal margins; Desktop: aligned 1040px container */}
+  <div class="-mx-4 overflow-hidden border-y border-[var(--border-default)] bg-[var(--bg-subtle)] md:mx-0 md:rounded-[var(--radius-lg)] md:border">
+    <picture>
+      <source media="(max-width: 767px)" srcset={mobileSrc} />
+      <img
+        src={desktopSrc}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        class="aspect-[4/5] w-full object-cover md:aspect-[16/10]"
+      />
+    </picture>
+  </div>
+  {caption && <figcaption class="type-tag mt-2 text-[var(--text-muted)]">{caption}</figcaption>}
+</figure>

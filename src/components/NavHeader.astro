@@ -1,0 +1,167 @@
+---
+import Icon from './ui/Icon.astro';
+import { getUi, getAlternatePath, type Lang } from '../i18n/ui';
+import { getPublishedCases, isFeedPublished } from '../config/releases';
+
+interface Props {
+  lang: Lang;
+  currentPath: string;
+  showBack?: boolean;
+  backHref?: string;
+}
+
+const { lang, currentPath, showBack = false, backHref } = Astro.props;
+const ui = getUi(lang);
+const resolvedBackHref = backHref ?? `/${lang}/`;
+const publishedCases = getPublishedCases();
+const hasCases = publishedCases.length > 0;
+const showFeed = isFeedPublished();
+const casesLink = publishedCases.length === 1 ? `/${lang}/cases/${publishedCases[0].slug}/` : `/${lang}/cases/`;
+const ptHref = getAlternatePath(currentPath, 'pt');
+const enHref = getAlternatePath(currentPath, 'en');
+---
+
+<header class="sticky top-0 z-30 border-b border-[var(--border-default)] bg-[var(--bg-surface)]/95 backdrop-blur-sm">
+  <div class="axis-container">
+    {/* Desktop Navigation (aligns brand to 1040px left edge; Back sits outside left margin on xl+) */}
+    <div class="relative hidden h-[72px] items-center justify-between md:flex">
+      <div class="flex items-center gap-4">
+        {
+          showBack && (
+            <a
+              href={resolvedBackHref}
+              class="type-ui inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] xl:absolute xl:-left-28"
+            >
+              <Icon name="arrow-left" size={18} />
+              <span>{ui.nav.back}</span>
+            </a>
+          )
+        }
+        <a href={`/${lang}/`} class="type-ui text-[var(--text-primary)] no-underline hover:text-[var(--text-accent)]">
+          Marcos Teles
+        </a>
+      </div>
+
+      <nav aria-label="Primary" class="flex items-center gap-5">
+        {
+          hasCases && (
+            <a
+              href={casesLink}
+              class="type-ui text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--text-primary)]"
+            >
+              {ui.nav.cases}
+            </a>
+          )
+        }
+        <a
+          href={`/${lang}/resume/`}
+          aria-current={currentPath.includes('/resume') ? 'page' : undefined}
+          class:list={[
+            'type-ui no-underline transition-colors',
+            currentPath.includes('/resume')
+              ? 'text-[var(--text-accent)]'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+          ]}
+        >
+          {ui.nav.resume}
+        </a>
+        {
+          showFeed && (
+            <a
+              href={`/${lang}/feed/`}
+              aria-current={currentPath.includes('/feed') ? 'page' : undefined}
+              class:list={[
+                'type-ui no-underline transition-colors',
+                currentPath.includes('/feed')
+                  ? 'text-[var(--text-accent)]'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+              ]}
+            >
+              {ui.nav.feed}
+            </a>
+          )
+        }
+
+        {/* Language Segmented Control */}
+        <div
+          class="inline-flex items-center gap-1 rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-1"
+          role="group"
+          aria-label={ui.nav.language}
+        >
+          <a
+            href={ptHref}
+            data-lang-switch="pt"
+            aria-current={lang === 'pt' ? 'true' : undefined}
+            class:list={[
+              'type-tag rounded-[var(--radius-pill)] px-2.5 py-1 no-underline transition-colors',
+              lang === 'pt'
+                ? 'border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]',
+            ]}
+          >
+            PT
+          </a>
+          <a
+            href={enHref}
+            data-lang-switch="en"
+            aria-current={lang === 'en' ? 'true' : undefined}
+            class:list={[
+              'type-tag rounded-[var(--radius-pill)] px-2.5 py-1 no-underline transition-colors',
+              lang === 'en'
+                ? 'border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]',
+            ]}
+          >
+            EN
+          </a>
+        </div>
+
+        {/* Light / Dark Toggle */}
+        <button
+          type="button"
+          data-theme-toggle
+          class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
+        >
+          <span class="theme-show-when-light items-center">
+            <Icon name="moon" size={18} />
+            <span class="sr-only">{ui.nav.switchToDark}</span>
+          </span>
+          <span class="theme-show-when-dark items-center">
+            <Icon name="sun" size={18} />
+            <span class="sr-only">{ui.nav.switchToLight}</span>
+          </span>
+        </button>
+      </nav>
+    </div>
+
+    {/* Mobile Navigation: Strictly 2 items (>= 44x44 touch targets) */}
+    <div class="flex h-16 items-center justify-between md:hidden">
+      {
+        showBack ? (
+          <a
+            href={resolvedBackHref}
+            class="type-ui inline-flex min-h-[44px] items-center gap-1.5 text-[var(--text-primary)] no-underline"
+          >
+            <Icon name="arrow-left" size={20} />
+            <span>{ui.nav.back}</span>
+          </a>
+        ) : (
+          <a href={`/${lang}/`} class="type-ui inline-flex min-h-[44px] items-center text-[var(--text-primary)] no-underline">
+            Marcos Teles
+          </a>
+        )
+      }
+
+      <button
+        id="drawer-open"
+        type="button"
+        aria-label={ui.nav.menu}
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        class="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-end text-[var(--text-primary)]"
+      >
+        <Icon name="menu" size={24} />
+      </button>
+    </div>
+  </div>
+</header>
