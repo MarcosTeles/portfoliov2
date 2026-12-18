@@ -8,15 +8,15 @@
   --bg-inverse: light-dark(#0f172a, #f5f5f4);
   --bg-accent-soft: light-dark(#eff6ff, #172554);
 
-  --border-default: light-dark(#e7e5e4, #292524);
-  --border-strong: light-dark(#d6d3d1, #44403c);
+  --border-default: light-dark(#e7e5e4, #44403c);
+  --border-strong: light-dark(#d6d3d1, #78716c);
   --border-accent: light-dark(#1d4ed8, #60a5fa);
 
   --text-primary: light-dark(#0f172a, #fafaf9);
   --text-secondary: light-dark(#334155, #d6d3d1);
   --text-muted: light-dark(#475569, #a8a29e);
   --text-inverse: light-dark(#fafaf9, #0c0a09);
-  --text-accent: light-dark(#1d4ed8, #60a5fa);
+  --text-accent: light-dark(#1d4ed8, #93c5fd);
 
   /* Portfolio · Layout (Space/100..800 + Radius/200..Full) */
   --space-1: 0.25rem;
@@ -40,6 +40,7 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --axis-max: 65rem; /* 1040px */
+  --breakout-max: 75rem; /* 1200px */
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {

@@ -7,11 +7,13 @@ interface Props {
   eyebrow?: string;
   heading: string;
   paragraphs: string[];
+  findings?: Array<{ source: LocalizedText; text: LocalizedText }>;
+  bridgeNote?: LocalizedText;
   subpoints?: Array<{ title: LocalizedText; body: LocalizedText }>;
   lang: Lang;
 }
 
-const { chapterId, eyebrow, heading, paragraphs, subpoints, lang } = Astro.props;
+const { chapterId, eyebrow, heading, paragraphs, findings, bridgeNote, subpoints, lang } = Astro.props;
 ---
 
 <section id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-12 md:pt-14">
@@ -27,10 +29,31 @@ const { chapterId, eyebrow, heading, paragraphs, subpoints, lang } = Astro.props
       </div>
 
       {
+        findings && findings.length > 0 && (
+          <ul class="m-0 flex list-none flex-col gap-3 p-0">
+            {findings.map((finding) => (
+              <li class="flex flex-col gap-1 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-3 sm:flex-row sm:items-baseline sm:gap-3">
+                <span class="type-tag shrink-0 text-[var(--text-accent)]">{finding.source[lang]}</span>
+                <span class="type-body">{finding.text[lang]}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      {
+        bridgeNote && (
+          <div class="border-l-2 border-[var(--border-accent)] pl-4 py-1">
+            <p class="type-body m-0 font-medium text-[var(--text-primary)]">{bridgeNote[lang]}</p>
+          </div>
+        )
+      }
+
+      {
         subpoints && subpoints.length > 0 && (
-          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {subpoints.map((sub) => (
-              <div class="flex flex-col gap-1.5">
+              <div class="flex flex-col gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-4">
                 <h3 class="type-h4 m-0">{sub.title[lang]}</h3>
                 <p class="type-body m-0">{sub.body[lang]}</p>
               </div>

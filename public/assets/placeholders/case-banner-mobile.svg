@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 240" width="780" height="240" role="img" aria-label="Mobile cover artwork">
+  <defs>
+    <linearGradient id="bgMob" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </linearGradient>
+  </defs>
+  <rect width="780" height="240" fill="url(#bgMob)"/>
+  <circle cx="660" cy="40" r="120" fill="#1d4ed8" fill-opacity="0.1"/>
+  <rect x="48" y="48" width="320" height="144" rx="16" fill="#fafaf9" fill-opacity="0.88" stroke="#d6d3d1"/>
+  <rect x="72" y="76" width="110" height="14" rx="7" fill="#1d4ed8" fill-opacity="0.3"/>
+  <rect x="72" y="108" width="260" height="14" rx="7" fill="#0f172a" fill-opacity="0.16"/>
+  <rect x="72" y="136" width="200" height="14" rx="7" fill="#475569" fill-opacity="0.14"/>
+  <rect x="396" y="48" width="336" height="144" rx="16" fill="#fafaf9" fill-opacity="0.88" stroke="#1d4ed8" stroke-opacity="0.35"/>
+  <rect x="424" y="78" width="280" height="84" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-opacity="0.25"/>
+</svg>

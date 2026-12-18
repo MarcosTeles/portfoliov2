@@ -25,6 +25,8 @@ export type CaseBlock =
       eyebrow?: LocalizedText;
       heading: LocalizedText;
       paragraphs: Record<Lang, string[]>;
+      findings?: Array<{ source: LocalizedText; text: LocalizedText }>;
+      bridgeNote?: LocalizedText;
       subpoints?: Array<{ title: LocalizedText; body: LocalizedText }>;
     }
   | {
@@ -68,7 +70,11 @@ export type CaseBlock =
 export interface CaseItem {
   slug: string;
   published: boolean;
-  bannerLabel?: LocalizedText;
+  bannerMedia?: {
+    desktopSrc: string;
+    mobileSrc: string;
+    alt: LocalizedText;
+  };
   eyebrow: LocalizedText;
   title: LocalizedText;
   summary: LocalizedText;
@@ -91,9 +97,13 @@ export const CASES: CaseItem[] = [
   {
     slug: 'onfly-preview',
     published: false,
-    bannerLabel: {
-      pt: 'ONFLY S.A. · B2B SAAS · GESTÃO DE VIAGENS CORPORATIVAS · 2023–2025',
-      en: 'ONFLY S.A. · B2B SAAS · CORPORATE TRAVEL MANAGEMENT · 2023–2025',
+    bannerMedia: {
+      desktopSrc: '/assets/placeholders/case-banner-desktop.svg',
+      mobileSrc: '/assets/placeholders/case-banner-mobile.svg',
+      alt: {
+        pt: 'Imagem de capa do estudo de caso Onfly',
+        en: 'Cover image for the Onfly case study',
+      },
     },
     eyebrow: {
       pt: 'ESTUDO DE CASO · PRODUÇÃO · B2B SAAS',
@@ -158,7 +168,7 @@ export const CASES: CaseItem[] = [
     chapters: [
       { id: 'abertura', label: { pt: '01 Abertura', en: '01 Opening' } },
       { id: 'solucao', label: { pt: '02 Solução', en: '02 Solution' } },
-      { id: 'diagnostico', label: { pt: '03 Diagnóstico', en: '03 Diagnosis' } },
+      { id: 'diagnostico', label: { pt: '03 Research & JTBD', en: '03 Research & JTBD' } },
       { id: 'telas', label: { pt: '04 Telas em Produção', en: '04 Production UI' } },
       { id: 'decisao', label: { pt: '05 Decisão', en: '05 Decision' } },
       { id: 'impacto', label: { pt: '06 Impacto', en: '06 Impact' } },
@@ -181,32 +191,59 @@ export const CASES: CaseItem[] = [
       {
         type: 'prose',
         chapterId: 'diagnostico',
-        eyebrow: { pt: '03 · DIAGNÓSTICO & JTBD', en: '03 · DIAGNOSIS & JTBD' },
+        eyebrow: { pt: '03 · RESEARCH & DIAGNÓSTICO', en: '03 · RESEARCH & DIAGNOSIS' },
         heading: {
-          pt: 'Por que viajantes delegavam reservas ao suporte',
-          en: 'Why corporate travelers delegated bookings to support',
+          pt: 'O que descobrimos antes de desenhar telas',
+          en: 'What research uncovered before drawing a single screen',
         },
         paragraphs: {
           pt: [
-            'O cruzamento de sessões no Hotjar, chamados ao CS e uma Análise Heurística (Nielsen) apontou três quebras centrais: preenchimento manual repetitivo entre busca e checkout, excesso de ruído visual na comparação de tarifas e pouca clareza para iniciar viagens em grupo dentro da política.',
+            'Antes de propor qualquer layout, cruzamos três fontes de evidência para entender por que clientes corporativos ainda abriam chamados manuais mesmo tendo a plataforma web.',
           ],
           en: [
-            'Cross-referencing Hotjar recordings, CS tickets, and Nielsen Heuristic Audits uncovered three core breakdowns: repetitive manual input between search and checkout, noisy fare cards, and unclear group booking flows.',
+            'Before proposing UI changes, we triangulated three research sources to understand why corporate clients still opened manual support tickets instead of self-serving.',
           ],
         },
-        subpoints: [
+        findings: [
           {
-            title: { pt: 'Job do viajante', en: 'Traveler Job' },
-            body: {
-              pt: '"Reservar rapidamente hotel, aéreo ou carro dentro da política da empresa, com o mínimo de esforço e sem retrabalho."',
-              en: '"Quickly book hotel, air, or car within company policy with minimal effort and zero rework."',
+            source: { pt: 'Hotjar & Replay', en: 'Hotjar & Replays' },
+            text: {
+              pt: 'Viajantes abandonavam o funil entre a listagem e o checkout ao precisar redigitar dados de quem iria viajar.',
+              en: 'Travelers abandoned the funnel between search results and checkout when forced to re-enter passenger details.',
             },
           },
           {
-            title: { pt: 'Job do gestor', en: 'Manager Job' },
+            source: { pt: 'Chamados ao CS', en: 'CS Tickets' },
+            text: {
+              pt: 'Dúvidas recorrentes sobre o que estava dentro da política viravam pedidos offline para o suporte.',
+              en: 'Uncertainty around which options complied with company policy pushed users straight to offline support.',
+            },
+          },
+          {
+            source: { pt: 'Heurística (Nielsen)', en: 'Heuristic Audit' },
+            text: {
+              pt: 'Cards legados competiam por atenção com badges redundantes, escondendo preço final e regra de aprovação.',
+              en: 'Legacy result cards crowded final prices and approval rules behind noisy redundant badges.',
+            },
+          },
+        ],
+        bridgeNote: {
+          pt: 'Síntese de Research → Por que os dois Jobs-to-be-Done abaixo nasceram disso: o problema não era falta de funções, mas o choque entre velocidade para quem viaja e controle para quem aprova. Traduzimos os achados nestes 2 JTBD para guiar cada decisão visual:',
+          en: 'Research Synthesis → How these findings framed our 2 Jobs-to-be-Done: the real blocker was not missing features, but the clash between speed for travelers and control for approvers. These 2 JTBD anchored every UI choice:',
+        },
+        subpoints: [
+          {
+            title: { pt: 'JTBD 1 · Viajante (Velocidade)', en: 'JTBD 1 · Traveler (Speed)' },
             body: {
-              pt: '"Avaliar e aprovar solicitações de viagem com transparência de preço e centro de custo, sem depender de intermediação do CS."',
-              en: '"Review and approve travel requests with transparent pricing and cost centers without CS mediation."',
+              pt: '"Quando preciso reservar uma viagem a trabalho, quero comparar opções claras e reaproveitar meus dados para concluir sem ajuda do suporte."',
+              en: '"When I need to book a work trip, I want clear options and pre-filled traveler data so I can finish without contacting support."',
+            },
+          },
+          {
+            title: { pt: 'JTBD 2 · Gestor (Governança)', en: 'JTBD 2 · Manager (Governance)' },
+            body: {
+              pt: '"Ao revisar uma solicitação, quero enxergar política e centro de custo aplicados logo na origem para aprovar sem auditoria manual."',
+              en: '"When reviewing a request, I want policy compliance and cost centers surfaced upfront so I can approve without manual audits."',
             },
           },
         ],
@@ -214,24 +251,24 @@ export const CASES: CaseItem[] = [
       {
         type: 'compare',
         chapterId: 'telas',
-        eyebrow: { pt: '04 · PROVA VISUAL EM PRODUÇÃO · LISTAGEM & CHECKOUT', en: '04 · PRODUCTION VISUAL PROOF · RESULTS & CHECKOUT' },
+        eyebrow: { pt: '04 · RESPOSTA VISUAL AOS 2 JTBD · LISTAGEM & CHECKOUT', en: '04 · ANSWERING BOTH JTBD IN UI · RESULTS & CHECKOUT' },
         title: {
-          pt: 'Do ruído visual à comparação clara e checkout sem retrabalho',
-          en: 'From visual noise to clear fare comparison and frictionless checkout',
+          pt: 'Comparação clara para o gestor, checkout sem retrabalho para o viajante',
+          en: 'Clear policy framing for managers, zero rework at checkout for travelers',
         },
-        leftLabel: { pt: 'ETAPA 02 · LISTAGEM CLARA', en: 'STEP 02 · CLEAR RESULTS' },
+        leftLabel: { pt: 'ETAPA 02 · LISTAGEM ORIENTADA A POLÍTICA (JTBD 2)', en: 'STEP 02 · POLICY-CLEAR RESULTS (JTBD 2)' },
         leftDesktopSrc: '/assets/placeholders/compare-before-16x10.svg',
         leftMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
         leftCaption: {
-          pt: 'Substituiu cards poluídos do legado por hierarquia enxuta que agrupa opções por preço e política corporativa.',
-          en: 'Replaced noisy legacy cards with scannable hierarchy grouping options by price and policy.',
+          pt: 'Removeu ruído visual do legado e trouxe transparência de tarifa e enquadramento logo no card.',
+          en: 'Stripped legacy card noise to expose total fare and policy compliance at a glance.',
         },
-        rightLabel: { pt: 'ETAPA 03 · CHECKOUT PREPARADO', en: 'STEP 03 · STREAMLINED CHECKOUT' },
+        rightLabel: { pt: 'ETAPA 03 · CHECKOUT COM CONTEXTO REAPROVEITADO (JTBD 1)', en: 'STEP 03 · CONTEXT-CARRIED CHECKOUT (JTBD 1)' },
         rightDesktopSrc: '/assets/placeholders/case-desktop-16x10.svg',
         rightMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
         rightCaption: {
-          pt: 'Eliminou preenchimento repetitivo: reaproveita viajantes informados na busca ou completa ali com autocomplete.',
-          en: 'Eliminated re-typing by carrying search traveler context straight into autocomplete checkout.',
+          pt: 'Puxa automaticamente os participantes da busca para eliminar preenchimento duplicado.',
+          en: 'Carries passengers from search directly into checkout via autocomplete.',
         },
       },
       {
@@ -240,27 +277,27 @@ export const CASES: CaseItem[] = [
         eyebrow: { pt: '05 · DECISÃO & TRADE-OFF', en: '05 · DECISION & TRADE-OFF' },
         heading: {
           pt: 'Por que descartamos ajustes pontuais no legado',
-          en: 'Why we rejected piecemeal legacy patches',
+          en: 'Why piecemeal legacy patches failed the research test',
         },
         discardedTitle: {
           pt: 'Opção A · Otimizações pontuais',
           en: 'Option A · Incremental patches',
         },
         discardedBody: {
-          pt: 'Corrigir apenas gargalos isolados exigia menos esforço imediato, mas mantinha uma base fragmentada entre Hotel, Aéreo e Carro.',
-          en: 'Patching isolated steps took less effort upfront but left Hotel, Air, and Car fragmented.',
+          pt: 'Ajustar só telas isoladas custava menos no curto prazo, mas deixava Busca, Listagem e Checkout desconectados entre Hotel, Aéreo e Carro.',
+          en: 'Patching isolated screens saved upfront effort but kept Search, Results, and Checkout disconnected across vertical flows.',
         },
         chosenTitle: {
           pt: 'Opção B · Redesign estrutural + Design System',
           en: 'Option B · Structural redesign + Design System',
         },
         chosenBody: {
-          pt: 'Reconstruir os 3 fluxos com componentes compartilhados junto aos 4 devs e front-end library entregou escala e consistência.',
-          en: 'Rebuilding all 3 flows on shared library components alongside 4 engineers delivered lasting scale.',
+          pt: 'Unificar os 3 fluxos com componentes compartilhados junto aos 4 devs e front-end library resolveu a quebra ponta a ponta dos dois JTBD.',
+          en: 'Rebuilding all 3 flows on shared library components alongside 4 engineers fixed both JTBD gaps end-to-end.',
         },
         justification: {
-          pt: 'Trade-off assumido: trocamos velocidade de curto prazo por solidez de longo prazo, mitigando a curva de aprendizado com testes formativos e migração gradual de clientes.',
-          en: 'Chosen trade-off: traded short-term speed for long-term architectural consistency, de-risked via usability testing and phased rollout.',
+          pt: 'Trade-off assumido: trocamos entregas cosméticas rápidas por reconstrução estrutural com feature flags e testes formativos, evitando regressão operacional.',
+          en: 'Chosen trade-off: chose structural unification over quick cosmetic fixes, de-risked via formative testing and feature-flagged rollout.',
         },
         steps: [
           { pt: '01 · Busca autocomplete', en: '01 · Autocomplete search' },
@@ -309,9 +346,13 @@ export const CASES: CaseItem[] = [
   {
     slug: 'fintech-reconciliacao-preview',
     published: false,
-    bannerLabel: {
-      pt: 'GHOST CASE ANTI-NDA · FINTECH B2B · CONCILIAÇÃO BANCÁRIA',
-      en: 'ANTI-NDA GHOST CASE · B2B FINTECH · BANK RECONCILIATION',
+    bannerMedia: {
+      desktopSrc: '/assets/placeholders/case-banner-desktop.svg',
+      mobileSrc: '/assets/placeholders/case-banner-mobile.svg',
+      alt: {
+        pt: 'Imagem de capa do estudo FinTech B2B',
+        en: 'Cover image for the B2B FinTech study',
+      },
     },
     eyebrow: {
       pt: 'GHOST CASE ANTI-NDA · FINTECH B2B (PREVIEW)',
@@ -377,10 +418,6 @@ export const CASES: CaseItem[] = [
   {
     slug: 'design-system-learnings-preview',
     published: false,
-    bannerLabel: {
-      pt: 'ARTIGO TÉCNICO · DESIGN SYSTEMS & TOKENS SEMÂNTICOS',
-      en: 'TECHNICAL ESSAY · DESIGN SYSTEMS & SEMANTIC TOKENS',
-    },
     eyebrow: {
       pt: 'POST CRÍTICO · DESIGN SYSTEMS (PREVIEW)',
       en: 'ESSAY · DESIGN SYSTEMS (PREVIEW)',

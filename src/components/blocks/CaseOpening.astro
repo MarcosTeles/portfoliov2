@@ -13,27 +13,32 @@ const { result, constraint, decision } = item.decisionStrip;
 ---
 
 {
-  item.bannerLabel && (
-    <div class="w-full bg-[var(--bg-accent-soft)] py-10 text-center md:py-14">
-      <div class="axis-container">
-        <span class="type-eyebrow">{item.bannerLabel[lang]}</span>
-      </div>
+  item.bannerMedia && (
+    <div class="h-[112px] w-full overflow-hidden border-b border-[var(--border-default)] bg-[var(--bg-subtle)] md:h-[148px]">
+      <picture>
+        <source media="(max-width: 767px)" srcset={item.bannerMedia.mobileSrc} />
+        <img
+          src={item.bannerMedia.desktopSrc}
+          alt={item.bannerMedia.alt[lang]}
+          class="h-full w-full object-cover"
+          decoding="async"
+        />
+      </picture>
     </div>
   )
 }
 
 <section id="abertura" tabindex="-1" class="axis-container scroll-mt-24 pt-3 md:pt-4">
-  {/* Linha 1: 2 colunas abertas (Título + 2 parágrafos | Papel / Escopo / Time & Janela) */}
-  <div class="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
-    <div class="flex flex-col gap-4 md:col-span-8">
-      <span class="type-eyebrow">{item.eyebrow[lang]}</span>
+  {/* Linha 1: 2 colunas abertas (~70% Título+Conteúdo | ~30% MetaSpecs, sem subtítulo acima do H1) */}
+  <div class="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,2.35fr)_minmax(0,1fr)] md:gap-10">
+    <div class="flex flex-col gap-4">
       <h1 class="type-display m-0">{item.title[lang]}</h1>
       <div class="flex flex-col gap-3">
         {item.openingParagraphs[lang].map((paragraph) => <p class="type-lead m-0">{paragraph}</p>)}
       </div>
     </div>
 
-    <aside class="flex flex-col gap-5 md:col-span-4">
+    <aside class="flex flex-col gap-5 md:pt-1">
       {
         item.metaSpecs.map((spec) => (
           <div class="flex flex-col gap-1">
