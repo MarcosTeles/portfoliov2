@@ -110,35 +110,35 @@ export const CASES: CaseItem[] = [
       en: 'CASE STUDY · PRODUCTION · B2B SAAS',
     },
     title: {
-      pt: 'Redesign de viagens corporativas na Onfly: +22% em cotações sem perder governança',
-      en: 'Redesigning corporate travel at Onfly: +22% quotes without losing governance',
+      pt: 'Da pressão pós-aporte à nova plataforma da Onfly: +22% em cotações com liderança de Design System',
+      en: 'Post-funding platform overhaul at Onfly: +22% quotes with Design System leadership',
     },
     summary: {
-      pt: 'Na Onfly, o fluxo legado tinha alta carga cognitiva e preenchimento repetitivo. Liderei o redesign ponta a ponta elevando em 22% as cotações e reduzindo 4% os chamados offline.',
-      en: 'At Onfly, legacy booking flows caused high cognitive load and repetitive entry. I led the end-to-end redesign lifting quotes by 22% while cutting offline requests by 4%.',
+      pt: 'Após um aporte relevante e com NPS/CSAT abaixo da meta, liderei a estratégia de redesign dos 4 produtos de viagem (Avião, Hotel, Carro e Ônibus) e o Design System modular que elevou cotações em 22% mantendo a conversão.',
+      en: 'Following a major funding round with below-target NPS/CSAT, I led the redesign across all 4 booking verticals (Air, Hotel, Car & Bus) and the modular Design System that lifted quotes by 22% while holding conversion.',
     },
     openingParagraphs: {
       pt: [
-        'Na Onfly, o fluxo legado de reservas tinha alta carga cognitiva e preenchimento repetitivo, levando viajantes a abandonar o autoatendimento e delegar pedidos ao suporte (CS).',
-        'Liderei o redesign ponta a ponta de Hotel, Aéreo e Carro junto ao PO, 4 desenvolvedores e time de biblioteca front-end — unindo governança corporativa e autonomia.',
+        'Após receber um aporte expressivo, a Onfly precisava responder a investidores e reverter índices insatisfatórios de NPS e CSAT. A plataforma legada era lenta, confusa na comparação de opções e não acompanhava o nível de confiança exigido por novos e atuais clientes corporativos.',
+        'Atuei de forma estratégica e com liderança indireta ao lado de Produto, Engenharia e stakeholders, iniciando o Design System e liderando sua evolução com mais 3 designers no lançamento do produto carro-chefe — cobrindo os 4 fluxos de viagem (Avião, Hotel, Carro e Ônibus).',
       ],
       en: [
-        'Legacy booking flows forced repetitive manual input and high cognitive load, pushing corporate travelers away from self-service toward support mediation.',
-        'I led the end-to-end redesign across Air, Hotel, and Car flows alongside the PM, 4 engineers, and the UI library team — balancing policy control with speed.',
+        'Following a major funding round, Onfly faced investor pressure to turn around lagging NPS and CSAT. The legacy platform felt slow and ambiguous when comparing options, eroding trust among both existing and newly onboarded corporate accounts.',
+        'Operating strategically through indirect leadership across Product, Engineering, and stakeholders, I initiated the foundational Design System and led its evolution with 3 peer designers as our flagship product launched first — spanning all 4 travel verticals (Air, Hotel, Car, and Bus).',
       ],
     },
     metaSpecs: [
       {
         label: { pt: 'PAPEL', en: 'ROLE' },
-        value: { pt: 'Product Designer (End-to-end & Design System)', en: 'Product Designer (End-to-end & Design System)' },
+        value: { pt: 'Product Designer · Liderança de Design System (4 designers)', en: 'Product Designer · Design System Lead (4 designers)' },
       },
       {
         label: { pt: 'ESCOPO', en: 'SCOPE' },
-        value: { pt: 'Fluxos de Hotel, Aéreo e Carro (Web & App)', en: 'Hotel, Air & Car Flows (Web & App)' },
+        value: { pt: 'Fluxos de Avião, Hotel, Carro e Ônibus (Web & App) · Arquitetura Modular SaaS', en: 'Air, Hotel, Car & Bus Flows (Web & App) · Modular SaaS Architecture' },
       },
       {
-        label: { pt: 'TIME & JANELA', en: 'TEAM & TIMELINE' },
-        value: { pt: 'PO, 4 Devs, Front-end Library, Dados · 2023–2025', en: 'PM, 4 Engineers, Front-end Library, Data · 2023–2025' },
+        label: { pt: 'CONTEXTO & JANELA', en: 'CONTEXT & WINDOW' },
+        value: { pt: 'Pós-aporte · 3 designers pares, PO, Engenharia & Stakeholders · 2023–2025', en: 'Post-funding · 3 peer designers, PM, Engineering & Stakeholders · 2023–2025' },
       },
     ],
     readingTime: {
@@ -153,24 +153,24 @@ export const CASES: CaseItem[] = [
     },
     decisionStrip: {
       result: {
-        pt: '+22% em cotações de reservas (crescimento direto de GMV) e -4% em chamados ao CS*.',
-        en: '+22% lift in booking quote rate (direct GMV driver) and -4% drop in CS requests*.',
+        pt: '+22% em volume de cotações mantendo a taxa de conversão estável — gerando crescimento direto de GMV no rollout gradual de pequenos para médios clientes.',
+        en: '+22% quote volume while holding conversion steady — driving direct GMV growth across the phased SMB-to-mid-market rollout.',
       },
       constraint: {
-        pt: '100% das políticas e centros de custo preservados em 3 meses de migração gradual.',
-        en: '100% of travel policies and cost centers preserved over a 3-month phased rollout.',
+        pt: 'Ferramenta de monitoramento comportamental mal configurada (dados parciais) e limites rígidos de integração e expiração de tarifas com parceiros externos.',
+        en: 'Poorly configured behavioral analytics (incomplete data) and strict partner API limits governing fare availability and expiry windows.',
       },
       decision: {
-        pt: 'Redesign estrutural (Opção B) no lugar de ajustes pontuais, unificando busca, listagem e checkout.',
-        en: 'Structural redesign (Option B) over local patches, unifying search, results, and checkout.',
+        pt: 'Redesign estrutural do fluxo aliado a um reposicionamento visual de autoridade, Design System modular e nova base de produto preparada para planos SaaS e testes futuros.',
+        en: 'Structural flow redesign paired with an authoritative visual overhaul, modular Design System, and a platform foundation ready for tiered SaaS plans and experimentation.',
       },
     },
     chapters: [
       { id: 'abertura', label: { pt: '01 Abertura', en: '01 Opening' } },
-      { id: 'solucao', label: { pt: '02 Solução', en: '02 Solution' } },
+      { id: 'solucao', label: { pt: '02 Plataforma', en: '02 Platform' } },
       { id: 'diagnostico', label: { pt: '03 Research & JTBD', en: '03 Research & JTBD' } },
-      { id: 'telas', label: { pt: '04 Telas em Produção', en: '04 Production UI' } },
-      { id: 'decisao', label: { pt: '05 Decisão', en: '05 Decision' } },
+      { id: 'telas', label: { pt: '04 Arquitetura Visual', en: '04 Visual System' } },
+      { id: 'decisao', label: { pt: '05 Liderança & Decisão', en: '05 Leadership & Trade-off' } },
       { id: 'impacto', label: { pt: '06 Impacto', en: '06 Impact' } },
     ],
     blocks: [
@@ -178,14 +178,14 @@ export const CASES: CaseItem[] = [
         type: 'stage',
         chapterId: 'solucao',
         figLabel: {
-          pt: 'FIG 01 · BUSCA OTIMIZADA EM PRODUÇÃO — AUTOCOMPLETE, SUGESTÕES E VIAGENS EM GRUPO',
-          en: 'FIG 01 · OPTIMIZED PRODUCTION SEARCH — AUTOCOMPLETE, SUGGESTIONS & GROUP BOOKING',
+          pt: 'FIG 01 · NOVA EXPERIÊNCIA UNIFICADA — AVIÃO, HOTEL, CARRO E ÔNIBUS COM CLAREZA DE TARIFA E AUTORIDADE VISUAL',
+          en: 'FIG 01 · UNIFIED BOOKING EXPERIENCE — AIR, HOTEL, CAR & BUS WITH CLEAR FARES AND VISUAL AUTHORITY',
         },
         desktopSrc: '/assets/placeholders/case-desktop-16x10.svg',
         mobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
         alt: {
-          pt: 'Palco visual da busca otimizada na Onfly em produção',
-          en: 'Visual stage of the production Onfly search experience',
+          pt: 'Palco visual da nova plataforma Onfly cobrindo os 4 produtos de viagem',
+          en: 'Visual stage of the redesigned Onfly platform across all 4 travel verticals',
         },
       },
       {
@@ -193,57 +193,57 @@ export const CASES: CaseItem[] = [
         chapterId: 'diagnostico',
         eyebrow: { pt: '03 · RESEARCH & DIAGNÓSTICO', en: '03 · RESEARCH & DIAGNOSIS' },
         heading: {
-          pt: 'O que descobrimos antes de desenhar telas',
-          en: 'What research uncovered before drawing a single screen',
+          pt: 'Decidir com dados parciais antes de redesenhar',
+          en: 'Diagnosing the core problem with incomplete analytics',
         },
         paragraphs: {
           pt: [
-            'Antes de propor qualquer layout, cruzamos três fontes de evidência para entender por que clientes corporativos ainda abriam chamados manuais mesmo tendo a plataforma web.',
+            'Com a ferramenta comportamental mal configurada, não tínhamos dados quantitativos completos — mas esperar o cenário ideal travaria as metas pós-aporte. Triangulamos conversas com stakeholders, benchmarks nacionais e internacionais, testes de usabilidade e iterações rápidas para embasar as decisões iniciais.',
           ],
           en: [
-            'Before proposing UI changes, we triangulated three research sources to understand why corporate clients still opened manual support tickets instead of self-serving.',
+            'Misconfigured behavioral tracking left us with partial data, yet pausing for perfect metrics was not an option under post-funding goals. We triangulated stakeholder interviews, domestic and global benchmarks, usability tests, and rapid iterations to anchor our direction.',
           ],
         },
         findings: [
           {
-            source: { pt: 'Hotjar & Replay', en: 'Hotjar & Replays' },
+            source: { pt: 'Fluxo & Tempo de Oferta', en: 'Flow & Fare Expiry' },
             text: {
-              pt: 'Viajantes abandonavam o funil entre a listagem e o checkout ao precisar redigitar dados de quem iria viajar.',
-              en: 'Travelers abandoned the funnel between search results and checkout when forced to re-enter passenger details.',
+              pt: 'O sistema era lento e confuso, escondendo qual alternativa era mais vantajosa enquanto o relógio de oferta corria — amplificando a frustração na escolha.',
+              en: 'Slow, confusing screens obscured which option delivered the best value while live fare timers ticked down, creating decision anxiety.',
             },
           },
           {
-            source: { pt: 'Chamados ao CS', en: 'CS Tickets' },
+            source: { pt: 'Curva vs. CS', en: 'Learning Curve vs. CS' },
             text: {
-              pt: 'Dúvidas recorrentes sobre o que estava dentro da política viravam pedidos offline para o suporte.',
-              en: 'Uncertainty around which options complied with company policy pushed users straight to offline support.',
+              pt: 'Usuários delegavam reservas ao CS porque o esforço de aprender a plataforma não compensava frente ao atendimento já incluído no contrato.',
+              en: 'Users routed bookings to CS simply because mastering the interface was not worth the effort when human support came included in their contract.',
             },
           },
           {
-            source: { pt: 'Heurística (Nielsen)', en: 'Heuristic Audit' },
+            source: { pt: 'Dados Parciais & Benchmarks', en: 'Partial Data & Benchmarks' },
             text: {
-              pt: 'Cards legados competiam por atenção com badges redundantes, escondendo preço final e regra de aprovação.',
-              en: 'Legacy result cards crowded final prices and approval rules behind noisy redundant badges.',
+              pt: 'Entrevistas com stakeholders, benchmarks de mercado e testes iterativos fecharam o diagnóstico frente aos limites de integração das empresas parceiras.',
+              en: 'Stakeholder interviews, market benchmarks, and iterative testing bridged tracking gaps while mapping real partner integration limits.',
             },
           },
         ],
         bridgeNote: {
-          pt: 'Síntese de Research → Por que os dois Jobs-to-be-Done abaixo nasceram disso: o problema não era falta de funções, mas o choque entre velocidade para quem viaja e controle para quem aprova. Traduzimos os achados nestes 2 JTBD para guiar cada decisão visual:',
-          en: 'Research Synthesis → How these findings framed our 2 Jobs-to-be-Done: the real blocker was not missing features, but the clash between speed for travelers and control for approvers. These 2 JTBD anchored every UI choice:',
+          pt: 'Síntese de Research → A virada de chave: corrigir telas isoladas não recuperaria NPS/CSAT nem sustentaria novos clientes. Precisávamos renovar a percepção de eficiência e construir uma base modular. Os 2 JTBD abaixo condensaram essa direção:',
+          en: 'Research Synthesis → The turning point: local patches would neither recover NPS/CSAT nor support new client onboarding. We needed renewed visual authority backed by a modular foundation. These 2 JTBD anchored every choice:',
         },
         subpoints: [
           {
-            title: { pt: 'JTBD 1 · Viajante (Velocidade)', en: 'JTBD 1 · Traveler (Speed)' },
+            title: { pt: 'JTBD 1 · Viajante (Clareza sob pressão)', en: 'JTBD 1 · Traveler (Clarity under pressure)' },
             body: {
-              pt: '"Quando preciso reservar uma viagem a trabalho, quero comparar opções claras e reaproveitar meus dados para concluir sem ajuda do suporte."',
-              en: '"When I need to book a work trip, I want clear options and pre-filled traveler data so I can finish without contacting support."',
+              pt: '"Quando preciso escolher entre opções de viagem com a tarifa correndo, quero comparar rapidamente a alternativa mais vantajosa sem depender do CS para decifrar o fluxo."',
+              en: '"When choosing travel options before a fare expires, I want to quickly spot the best-value choice without needing CS to decode the interface."',
             },
           },
           {
-            title: { pt: 'JTBD 2 · Gestor (Governança)', en: 'JTBD 2 · Manager (Governance)' },
+            title: { pt: 'JTBD 2 · Empresa & Produto (Escala e Autoridade)', en: 'JTBD 2 · Business & Product (Scale & Authority)' },
             body: {
-              pt: '"Ao revisar uma solicitação, quero enxergar política e centro de custo aplicados logo na origem para aprovar sem auditoria manual."',
-              en: '"When reviewing a request, I want policy compliance and cost centers surfaced upfront so I can approve without manual audits."',
+              pt: '"Ao adotar ou evoluir a plataforma, precisamos transmitir eficiência profissional desde o onboarding e sustentar planos SaaS distintos com ciclos rápidos de teste."',
+              en: '"When onboarding or expanding the platform, we need to project professional efficiency immediately and support tiered SaaS plans with fast testing loops."',
             },
           },
         ],
@@ -251,94 +251,94 @@ export const CASES: CaseItem[] = [
       {
         type: 'compare',
         chapterId: 'telas',
-        eyebrow: { pt: '04 · RESPOSTA VISUAL AOS 2 JTBD · LISTAGEM & CHECKOUT', en: '04 · ANSWERING BOTH JTBD IN UI · RESULTS & CHECKOUT' },
+        eyebrow: { pt: '04 · PROVA VISUAL & AUTORIDADE DE INTERFACE', en: '04 · VISUAL PROOF & INTERFACE AUTHORITY' },
         title: {
-          pt: 'Comparação clara para o gestor, checkout sem retrabalho para o viajante',
-          en: 'Clear policy framing for managers, zero rework at checkout for travelers',
+          pt: 'Nova percepção de eficiência e base modular para os 4 produtos',
+          en: 'Renewed sense of efficiency and modular structure across all 4 verticals',
         },
-        leftLabel: { pt: 'ETAPA 02 · LISTAGEM ORIENTADA A POLÍTICA (JTBD 2)', en: 'STEP 02 · POLICY-CLEAR RESULTS (JTBD 2)' },
+        leftLabel: { pt: 'CLAREZA DE COMPARAÇÃO & TEMPO DE OFERTA', en: 'COMPARISON CLARITY & FARE TIMING' },
         leftDesktopSrc: '/assets/placeholders/compare-before-16x10.svg',
         leftMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
         leftCaption: {
-          pt: 'Removeu ruído visual do legado e trouxe transparência de tarifa e enquadramento logo no card.',
-          en: 'Stripped legacy card noise to expose total fare and policy compliance at a glance.',
+          pt: 'Hierarquia direta que destaca preço, benefício e tempo da oferta antes que a tomada de decisão se torne ansiosa.',
+          en: 'Direct hierarchy surfacing price, value, and fare expiry before decision fatigue sets in.',
         },
-        rightLabel: { pt: 'ETAPA 03 · CHECKOUT COM CONTEXTO REAPROVEITADO (JTBD 1)', en: 'STEP 03 · CONTEXT-CARRIED CHECKOUT (JTBD 1)' },
+        rightLabel: { pt: 'DESIGN SYSTEM & ARQUITETURA MODULAR', en: 'DESIGN SYSTEM & MODULAR ARCHITECTURE' },
         rightDesktopSrc: '/assets/placeholders/case-desktop-16x10.svg',
         rightMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
         rightCaption: {
-          pt: 'Puxa automaticamente os participantes da busca para eliminar preenchimento duplicado.',
-          en: 'Carries passengers from search directly into checkout via autocomplete.',
+          pt: 'Componentes padronizados entre Avião, Hotel, Carro e Ônibus, habilitando novos planos SaaS e testes ágeis.',
+          en: 'Shared components across Air, Hotel, Car, and Bus enabling tiered SaaS packaging and rapid experimentation.',
         },
       },
       {
         type: 'tradeoff',
         chapterId: 'decisao',
-        eyebrow: { pt: '05 · DECISÃO & TRADE-OFF', en: '05 · DECISION & TRADE-OFF' },
+        eyebrow: { pt: '05 · DECISÃO ESTRATÉGICA & LIDERANÇA', en: '05 · STRATEGIC DECISION & LEADERSHIP' },
         heading: {
-          pt: 'Por que descartamos ajustes pontuais no legado',
-          en: 'Why piecemeal legacy patches failed the research test',
+          pt: 'Por que descartamos ajustes cosméticos e viramos a chave da plataforma',
+          en: 'Why we rejected cosmetic tweaks and led a platform-wide shift',
         },
         discardedTitle: {
-          pt: 'Opção A · Otimizações pontuais',
-          en: 'Option A · Incremental patches',
+          pt: 'Opção A · Ajustes pontuais no legado',
+          en: 'Option A · Incremental legacy fixes',
         },
         discardedBody: {
-          pt: 'Ajustar só telas isoladas custava menos no curto prazo, mas deixava Busca, Listagem e Checkout desconectados entre Hotel, Aéreo e Carro.',
-          en: 'Patching isolated screens saved upfront effort but kept Search, Results, and Checkout disconnected across vertical flows.',
+          pt: 'Menor esforço imediato, mas incapaz de renovar a percepção negativa de clientes insatisfeitos, criar um onboarding marcante ou sustentar testes e planos modulares.',
+          en: 'Lower short-term cost, yet unable to reset negative client perception, modernize onboarding, or unlock modular SaaS plans and rapid testing.',
         },
         chosenTitle: {
-          pt: 'Opção B · Redesign estrutural + Design System',
-          en: 'Option B · Structural redesign + Design System',
+          pt: 'Opção B · Virada estrutural + Design System modular',
+          en: 'Option B · Structural pivot + Modular Design System',
         },
         chosenBody: {
-          pt: 'Unificar os 3 fluxos com componentes compartilhados junto aos 4 devs e front-end library resolveu a quebra ponta a ponta dos dois JTBD.',
-          en: 'Rebuilding all 3 flows on shared library components alongside 4 engineers fixed both JTBD gaps end-to-end.',
+          pt: 'Redesign do fluxo com linguagem visual de autoridade e infraestrutura modular escalável, liderado a partir do produto carro-chefe em colaboração com mais 3 designers.',
+          en: 'End-to-end flow redesign with authoritative UI and scalable modular architecture, led from our flagship product alongside 3 peer designers.',
         },
         justification: {
-          pt: 'Trade-off assumido: trocamos entregas cosméticas rápidas por reconstrução estrutural com feature flags e testes formativos, evitando regressão operacional.',
-          en: 'Chosen trade-off: chose structural unification over quick cosmetic fixes, de-risked via formative testing and feature-flagged rollout.',
+          pt: 'Liderança indireta na prática: com postura propositiva e visão holística, alinhei Produto, Engenharia e 3 designers parceiros na evolução do Design System que iniciei — transformando rituais de entrega para acelerar testes e produtividade em toda a empresa.',
+          en: 'Indirect leadership in action: taking a proactive, holistic view, I aligned Product, Engineering, and 3 peer designers around the Design System I initiated — reshaping team workflows to unlock faster experimentation and company-wide productivity.',
         },
         steps: [
-          { pt: '01 · Busca autocomplete', en: '01 · Autocomplete search' },
-          { pt: '02 · Preço + política', en: '02 · Price + policy' },
-          { pt: '03 · Checkout pronto', en: '03 · Ready checkout' },
+          { pt: '01 · Design System base (4 designers)', en: '01 · Core Design System (4 designers)' },
+          { pt: '02 · Modularidade por plano SaaS', en: '02 · Modularity by SaaS tier' },
+          { pt: '03 · Rollout SMB → Mid-market', en: '03 · SMB → Mid-market rollout' },
         ],
       },
       {
         type: 'impact',
         chapterId: 'impacto',
-        eyebrow: { pt: '06 · IMPACTO & REFLEXÃO', en: '06 · IMPACT & REFLECTION' },
+        eyebrow: { pt: '06 · IMPACTO & MATURIDADE DE PRODUTO', en: '06 · IMPACT & PRODUCT MATURITY' },
         heading: {
-          pt: 'Resultados em 3 meses de migração gradual',
-          en: 'Outcomes across 3 months of phased rollout',
+          pt: 'Crescimento real de GMV em rollout gradual',
+          en: 'Real GMV growth through phased customer rollout',
         },
         metrics: [
           {
-            headline: { pt: '+22% em cotações', en: '+22% quote rate' },
+            headline: { pt: '+22% em cotações', en: '+22% quote volume' },
             body: {
-              pt: 'Aumento direto de GMV mantendo a taxa de conversão estável.',
-              en: 'Direct GMV growth while holding overall conversion stable.',
+              pt: 'Mantendo a taxa de conversão estável e elevando diretamente o GMV na evolução de pequenos para médios clientes.',
+              en: 'Holding conversion stable and lifting direct GMV as rollout expanded from SMBs to mid-market clients.',
             },
           },
           {
-            headline: { pt: '-4% chamados ao CS*', en: '-4% CS tickets*' },
+            headline: { pt: '4 produtos unificados', en: '4 unified verticals' },
             body: {
-              pt: 'Maior autonomia no autoatendimento (*agregado ao suporte geral).',
-              en: 'Higher self-service autonomy (*aggregated support queue).',
+              pt: 'Avião, Hotel, Carro e Ônibus operando sob o mesmo fluxo claro e Design System liderado no lançamento.',
+              en: 'Air, Hotel, Car, and Bus running on one coherent flow and shared Design System launched first in my squad.',
             },
           },
           {
-            headline: { pt: 'Design System único', en: 'Unified Design System' },
+            headline: { pt: 'Ritual & escala de produto', en: 'Scalable product rhythm' },
             body: {
-              pt: 'Componentes de busca, tarifa e checkout unificados nos 3 fluxos.',
-              en: 'Search, fare, and checkout components shared across all 3 flows.',
+              pt: 'Infraestrutura modular preparada para planos SaaS distintos e rotinas contínuas de experimentação.',
+              en: 'Modular architecture ready for differentiated SaaS tiers and disciplined experimentation loops.',
             },
           },
         ],
         reflection: {
-          pt: 'Em viagens em grupo, uma regra de negócio oculta filtrava participantes pelo centro de custo do criador e gerou confusão no checkout. Hoje, eu tornaria essa restrição visível já na abertura da busca.',
-          en: 'In group travel, a hidden cost-center filter caused friction at checkout. Looking back, I would surface that rule right at search initiation.',
+          pt: 'Decisão analítica intencional: optei por não incluir a comparação direta de delegação ao CS porque o novo paradigma de plataforma tornou a base anterior não comparável. O principal aprendizado foi exigir instrumentação comportamental limpa desde o início do projeto.',
+          en: 'Deliberate analytical choice: I excluded before/after CS delegation ratios because the paradigm shift made the legacy baseline non-comparable. My key takeaway was making clean behavioral instrumentation a non-negotiable day-one milestone.',
         },
       },
     ],
