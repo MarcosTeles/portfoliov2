@@ -110,20 +110,20 @@ export const CASES: CaseItem[] = [
       en: 'CASE STUDY · PRODUCTION · B2B SAAS',
     },
     title: {
-      pt: 'Da pressão pós-aporte à nova plataforma da Onfly: +22% em cotações com liderança de Design System',
-      en: 'Post-funding platform overhaul at Onfly: +22% quotes with Design System leadership',
+      pt: 'Nova plataforma de viagens na Onfly: +22% em cotações com arquitetura modular e Design System',
+      en: "Rebuilding Onfly's travel platform: +22% quote volume through modular architecture & Design System",
     },
     summary: {
-      pt: 'Após um aporte relevante e com NPS/CSAT abaixo da meta, liderei a estratégia de redesign dos 4 produtos de viagem (Avião, Hotel, Carro e Ônibus) e o Design System modular que elevou cotações em 22% mantendo a conversão.',
-      en: 'Following a major funding round with below-target NPS/CSAT, I led the redesign across all 4 booking verticals (Air, Hotel, Car & Bus) and the modular Design System that lifted quotes by 22% while holding conversion.',
+      pt: 'Diante de uma nova fase de expansão pós-aporte, aproveitamos a oportunidade para evoluir NPS/CSAT com o redesign dos 4 produtos de viagem (Avião, Hotel, Carro e Ônibus) e um Design System modular que elevou cotações em 22%.',
+      en: 'Leveraging a major post-funding expansion milestone, we drove a proactive overhaul across all 4 travel verticals (Air, Hotel, Car & Bus) and a modular Design System that lifted quotes by 22% while holding conversion.',
     },
     openingParagraphs: {
       pt: [
-        'Após receber um aporte expressivo, a Onfly precisava responder a investidores e reverter índices insatisfatórios de NPS e CSAT. A plataforma legada era lenta, confusa na comparação de opções e não acompanhava o nível de confiança exigido por novos e atuais clientes corporativos.',
+        'Com um novo aporte que viabilizou investimentos estruturais, os times enxergaram a oportunidade de dar um salto de produto: ir além de ajustes rápidos para elevar NPS e CSAT, renovar a percepção de eficiência junto aos clientes e preparar a plataforma para escalar.',
         'Atuei de forma estratégica e com liderança indireta ao lado de Produto, Engenharia e stakeholders, iniciando o Design System e liderando sua evolução com mais 3 designers no lançamento do produto carro-chefe — cobrindo os 4 fluxos de viagem (Avião, Hotel, Carro e Ônibus).',
       ],
       en: [
-        'Following a major funding round, Onfly faced investor pressure to turn around lagging NPS and CSAT. The legacy platform felt slow and ambiguous when comparing options, eroding trust among both existing and newly onboarded corporate accounts.',
+        'Unlocked by a major funding round, our cross-functional teams seized the opportunity to make a structural leap: going beyond quick patches to raise NPS and CSAT, renew client trust in platform speed, and build a scalable foundation for growth.',
         'Operating strategically through indirect leadership across Product, Engineering, and stakeholders, I initiated the foundational Design System and led its evolution with 3 peer designers as our flagship product launched first — spanning all 4 travel verticals (Air, Hotel, Car, and Bus).',
       ],
     },
@@ -169,8 +169,8 @@ export const CASES: CaseItem[] = [
       { id: 'abertura', label: { pt: '01 Abertura', en: '01 Opening' } },
       { id: 'solucao', label: { pt: '02 Plataforma', en: '02 Platform' } },
       { id: 'diagnostico', label: { pt: '03 Research & JTBD', en: '03 Research & JTBD' } },
-      { id: 'telas', label: { pt: '04 Arquitetura Visual', en: '04 Visual System' } },
-      { id: 'decisao', label: { pt: '05 Liderança & Decisão', en: '05 Leadership & Trade-off' } },
+      { id: 'decisao', label: { pt: '04 Decisão', en: '04 Decision' } },
+      { id: 'telas', label: { pt: '05 Visual', en: '05 Visual Proof' } },
       { id: 'impacto', label: { pt: '06 Impacto', en: '06 Impact' } },
     ],
     blocks: [
@@ -240,41 +240,18 @@ export const CASES: CaseItem[] = [
             },
           },
           {
-            title: { pt: 'JTBD 2 · Empresa & Produto (Escala e Autoridade)', en: 'JTBD 2 · Business & Product (Scale & Authority)' },
+            title: { pt: 'JTBD 2 · Gestor da empresa cliente (Decisão ágil)', en: 'JTBD 2 · Client company manager (Fast approval)' },
             body: {
-              pt: '"Ao adotar ou evoluir a plataforma, precisamos transmitir eficiência profissional desde o onboarding e sustentar planos SaaS distintos com ciclos rápidos de teste."',
-              en: '"When onboarding or expanding the platform, we need to project professional efficiency immediately and support tiered SaaS plans with fast testing loops."',
+              pt: '"Quando preciso aprovar viagens da minha equipe, quero uma decisão clara e rápida para não travar deslocamentos nem perder tempo que deveria dedicar às prioridades do negócio."',
+              en: '"When approving team travel requests, I want fast, unmistakable clarity so I do not stall trips or lose precious time meant for core business priorities."',
             },
           },
         ],
       },
       {
-        type: 'compare',
-        chapterId: 'telas',
-        eyebrow: { pt: '04 · PROVA VISUAL & AUTORIDADE DE INTERFACE', en: '04 · VISUAL PROOF & INTERFACE AUTHORITY' },
-        title: {
-          pt: 'Nova percepção de eficiência e base modular para os 4 produtos',
-          en: 'Renewed sense of efficiency and modular structure across all 4 verticals',
-        },
-        leftLabel: { pt: 'CLAREZA DE COMPARAÇÃO & TEMPO DE OFERTA', en: 'COMPARISON CLARITY & FARE TIMING' },
-        leftDesktopSrc: '/assets/placeholders/compare-before-16x10.svg',
-        leftMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
-        leftCaption: {
-          pt: 'Hierarquia direta que destaca preço, benefício e tempo da oferta antes que a tomada de decisão se torne ansiosa.',
-          en: 'Direct hierarchy surfacing price, value, and fare expiry before decision fatigue sets in.',
-        },
-        rightLabel: { pt: 'DESIGN SYSTEM & ARQUITETURA MODULAR', en: 'DESIGN SYSTEM & MODULAR ARCHITECTURE' },
-        rightDesktopSrc: '/assets/placeholders/case-desktop-16x10.svg',
-        rightMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
-        rightCaption: {
-          pt: 'Componentes padronizados entre Avião, Hotel, Carro e Ônibus, habilitando novos planos SaaS e testes ágeis.',
-          en: 'Shared components across Air, Hotel, Car, and Bus enabling tiered SaaS packaging and rapid experimentation.',
-        },
-      },
-      {
         type: 'tradeoff',
         chapterId: 'decisao',
-        eyebrow: { pt: '05 · DECISÃO ESTRATÉGICA & LIDERANÇA', en: '05 · STRATEGIC DECISION & LEADERSHIP' },
+        eyebrow: { pt: '04 · DECISÃO ESTRATÉGICA & LIDERANÇA', en: '04 · STRATEGIC DECISION & LEADERSHIP' },
         heading: {
           pt: 'Por que descartamos ajustes cosméticos e viramos a chave da plataforma',
           en: 'Why we rejected cosmetic tweaks and led a platform-wide shift',
@@ -306,12 +283,35 @@ export const CASES: CaseItem[] = [
         ],
       },
       {
+        type: 'compare',
+        chapterId: 'telas',
+        eyebrow: { pt: '05 · RESULTADO VISUAL & AUTORIDADE DE INTERFACE', en: '05 · VISUAL PROOF & INTERFACE AUTHORITY' },
+        title: {
+          pt: 'Nova percepção de eficiência e base modular para os 4 produtos',
+          en: 'Renewed sense of efficiency and modular structure across all 4 verticals',
+        },
+        leftLabel: { pt: 'CLAREZA DE COMPARAÇÃO & TEMPO DE OFERTA', en: 'COMPARISON CLARITY & FARE TIMING' },
+        leftDesktopSrc: '/assets/placeholders/compare-before-16x10.svg',
+        leftMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
+        leftCaption: {
+          pt: 'Hierarquia direta que destaca preço, benefício e tempo da oferta antes que a tomada de decisão se torne ansiosa.',
+          en: 'Direct hierarchy surfacing price, value, and fare expiry before decision fatigue sets in.',
+        },
+        rightLabel: { pt: 'DESIGN SYSTEM & ARQUITETURA MODULAR', en: 'DESIGN SYSTEM & MODULAR ARCHITECTURE' },
+        rightDesktopSrc: '/assets/placeholders/case-desktop-16x10.svg',
+        rightMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
+        rightCaption: {
+          pt: 'Componentes padronizados entre Avião, Hotel, Carro e Ônibus, habilitando novos planos SaaS e testes ágeis.',
+          en: 'Shared components across Air, Hotel, Car, and Bus enabling tiered SaaS packaging and rapid experimentation.',
+        },
+      },
+      {
         type: 'impact',
         chapterId: 'impacto',
-        eyebrow: { pt: '06 · IMPACTO & MATURIDADE DE PRODUTO', en: '06 · IMPACT & PRODUCT MATURITY' },
+        eyebrow: { pt: '06 · DADOS & APRENDIZADOS', en: '06 · OUTCOMES & LEARNINGS' },
         heading: {
-          pt: 'Crescimento real de GMV em rollout gradual',
-          en: 'Real GMV growth through phased customer rollout',
+          pt: 'Resultados de negócio e aprendizados em rollout gradual',
+          en: 'Business outcomes and key learnings across phased rollout',
         },
         metrics: [
           {

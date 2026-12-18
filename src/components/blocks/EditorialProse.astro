@@ -32,8 +32,10 @@ const { chapterId, eyebrow, heading, paragraphs, findings, bridgeNote, subpoints
         findings && findings.length > 0 && (
           <ul class="m-0 flex list-none flex-col gap-3 p-0">
             {findings.map((finding) => (
-              <li class="flex flex-col gap-1 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-3 sm:flex-row sm:items-baseline sm:gap-3">
-                <span class="type-tag shrink-0 text-[var(--text-accent)]">{finding.source[lang]}</span>
+              <li class="grid grid-cols-1 gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-3 sm:grid-cols-[13.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-4">
+                <span class="font-mono text-xs leading-snug font-semibold tracking-[0.03em] text-[var(--text-accent)]">
+                  {finding.source[lang]}
+                </span>
                 <span class="type-body">{finding.text[lang]}</span>
               </li>
             ))}
