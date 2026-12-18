@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/ui/Icon.astro';
 import { LANGUAGES, getUi, type Lang } from '../../i18n/ui';
 import { getResumeData } from '../../data/resume';
 import { getPublishedCaseBySlug } from '../../config/releases';
@@ -21,14 +22,44 @@ function getAttachedCases(slugs?: string[]) {
 ---
 
 <BaseLayout lang={lang} title={`${ui.nav.resume} · Marcos Teles`} currentPath={`/${lang}/resume/`} showBack={true}>
-  <article class="axis-container pt-6 md:pt-8">
-    {/* Header do Currículo */}
-    <header class="flex flex-col justify-between gap-6 border-b border-[var(--border-default)] pb-8 md:flex-row md:items-end">
-      <div class="space-y-2">
-        <span class="type-eyebrow block">{ui.resume.eyebrow}</span>
-        <h1 class="type-display m-0">{ui.resume.title}</h1>
-        <p class="type-h4 m-0 text-[var(--text-secondary)]">{ui.resume.roleSubtitle}</p>
-        <p class="type-tag m-0 pt-1">{ui.resume.locationLine}</p>
+  <article class="axis-container pt-8 md:pt-10">
+    {/* Header do Currículo (sem meta-rótulo superior, com respiro entre blocos de contato) */}
+    <header class="flex flex-col justify-between gap-6 border-b border-[var(--border-default)] pb-10 md:flex-row md:items-end">
+      <div class="space-y-4">
+        <div class="space-y-2">
+          <h1 class="type-display m-0">{ui.resume.title}</h1>
+          <p class="type-lead m-0 text-[var(--text-secondary)]">{ui.resume.roleSubtitle}</p>
+        </div>
+
+        <ul class="type-tag m-0 flex list-none flex-wrap items-center gap-x-3 gap-y-2 p-0 text-[var(--text-muted)]">
+          <li>{ui.resume.locationOnly}</li>
+          <li aria-hidden="true">·</li>
+          <li>
+            <a href="tel:+5531992399536" class="text-[var(--text-muted)] no-underline hover:text-[var(--text-accent)]">
+              {ui.resume.phoneLabel}
+            </a>
+          </li>
+          <li aria-hidden="true">·</li>
+          <li>
+            <a
+              href={`mailto:${ui.resume.emailLabel}`}
+              class="text-[var(--text-muted)] no-underline hover:text-[var(--text-accent)]"
+            >
+              {ui.resume.emailLabel}
+            </a>
+          </li>
+          <li aria-hidden="true">·</li>
+          <li>
+            <a
+              href={resume.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--text-muted)] no-underline hover:text-[var(--text-accent)]"
+            >
+              {ui.resume.linkedinLabel}
+            </a>
+          </li>
+        </ul>
       </div>
 
       <div class="no-print shrink-0">
@@ -39,19 +70,20 @@ function getAttachedCases(slugs?: string[]) {
     </header>
 
     {/* Resumo Profissional */}
-    <section class="max-w-[72ch] space-y-3 pt-8">
+    <section class="max-w-[72ch] space-y-5 pt-10">
       <h2 class="type-eyebrow m-0">{ui.resume.summaryTitle}</h2>
       <p class="type-body m-0">{resume.summary}</p>
     </section>
 
     {/* Experiência Profissional */}
-    <section class="space-y-6 pt-10">
+    <section class="space-y-6 pt-12">
       <h2 class="type-eyebrow m-0">{ui.resume.experienceTitle}</h2>
 
       <div class="flex flex-col gap-8">
         {
           resume.experiences.map((exp) => {
             const attachedCases = getAttachedCases(exp.attachedCaseSlugs);
+            const showAttachmentsRow = attachedCases.length > 0 || exp.ndaRestricted;
 
             return (
               <section class="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 md:p-6">
@@ -60,25 +92,38 @@ function getAttachedCases(slugs?: string[]) {
                     <h3 class="type-h3 m-0">{exp.role}</h3>
                     <p class="type-lead m-0">{exp.company}</p>
                   </div>
-                  <span class="type-tag tabular-nums shrink-0">{exp.period}</span>
+                  <div class="flex flex-col items-start gap-0.5 md:items-end">
+                    <span class="type-tag tabular-nums shrink-0">{exp.period}</span>
+                    <span class="type-tag shrink-0">{exp.location}</span>
+                  </div>
                 </div>
 
                 <p class="type-body m-0 mt-3 italic text-[var(--text-muted)]">{exp.context}</p>
 
-                {exp.ndaRestricted && (
-                  <p class="type-tag m-0 mt-2 inline-block rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-1">
-                    {ui.resume.ndaBadge}
-                  </p>
-                )}
-
-                <ul class="mt-4 list-disc space-y-2 pl-5 marker:text-[var(--text-muted)]">
+                <ul class="mt-4 list-disc space-y-2.5 pl-5 marker:text-[var(--text-muted)]">
                   {exp.bullets.map((bullet) => (
-                    <li class="type-body">{bullet}</li>
+                    <li class="type-body">
+                      <strong class="font-semibold text-[var(--text-primary)]">{bullet.lead}</strong>{' '}
+                      {bullet.text}
+                    </li>
                   ))}
                 </ul>
 
-                {attachedCases.length > 0 && (
-                  <div class="no-print mt-5 flex flex-wrap gap-3">
+                {showAttachmentsRow && (
+                  <div class="no-print mt-6 flex flex-wrap gap-3">
+                    {exp.ndaRestricted && (
+                      <div
+                        class="flex aspect-[16/10] w-[220px] flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-4 text-center select-none"
+                        aria-label={`${ui.resume.ndaCardTitle} — ${ui.resume.ndaCardSubtitle}`}
+                      >
+                        <Icon name="lock" size={20} class="text-[var(--text-muted)]" />
+                        <span class="font-sans text-base leading-tight font-semibold text-[var(--text-primary)]">
+                          {ui.resume.ndaCardTitle}
+                        </span>
+                        <span class="type-tag text-[var(--text-muted)]">{ui.resume.ndaCardSubtitle}</span>
+                      </div>
+                    )}
+
                     {attachedCases.map((cs) => (
                       <a
                         href={`/${lang}/cases/${cs.slug}/`}
@@ -109,8 +154,8 @@ function getAttachedCases(slugs?: string[]) {
     </section>
 
     {/* Competências & Formação (Coluna única sequencial) */}
-    <div class="space-y-10 pt-10">
-      <section class="space-y-4">
+    <div class="space-y-12 pt-12">
+      <section class="space-y-5">
         <h2 class="type-eyebrow m-0">{ui.resume.skillsTitle}</h2>
         <div class="space-y-4">
           {
@@ -124,7 +169,7 @@ function getAttachedCases(slugs?: string[]) {
         </div>
       </section>
 
-      <section class="space-y-4">
+      <section class="space-y-5">
         <h2 class="type-eyebrow m-0">{ui.resume.educationTitle}</h2>
         <ul class="m-0 flex list-none flex-col gap-3 p-0">
           {
@@ -138,7 +183,7 @@ function getAttachedCases(slugs?: string[]) {
         </ul>
       </section>
 
-      <section class="space-y-3">
+      <section class="space-y-5">
         <h2 class="type-eyebrow m-0">{ui.resume.languagesTitle}</h2>
         <div class="flex flex-wrap gap-2">
           {
@@ -170,6 +215,17 @@ function getAttachedCases(slugs?: string[]) {
   const lang = (document.body.dataset.lang === 'en' ? 'en' : 'pt') as 'pt' | 'en';
   btn?.addEventListener('click', () => {
     trackResumePdfDownloaded(lang);
+    const originalTitle = document.title;
+    document.title =
+      lang === 'pt'
+        ? 'CV_Marcos_Teles_Product_Designer_PT'
+        : 'CV_Marcos_Teles_Product_Designer_EN';
+
+    const restore = () => {
+      document.title = originalTitle;
+    };
+    window.addEventListener('afterprint', restore, { once: true });
     window.print();
+    window.setTimeout(restore, 1000);
   });
 </script>

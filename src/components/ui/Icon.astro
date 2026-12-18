@@ -1,5 +1,5 @@
 ---
-export type IconName = 'menu' | 'close' | 'sun' | 'moon' | 'arrow-left' | 'arrow-right' | 'chevron-left' | 'chevron-right' | 'pause' | 'play';
+export type IconName = 'menu' | 'close' | 'sun' | 'moon' | 'arrow-left' | 'arrow-right' | 'chevron-left' | 'chevron-right' | 'pause' | 'play' | 'lock';
 
 interface Props {
   name: IconName;
@@ -91,5 +91,13 @@ const { name, size = 20, class: className = '' } = Astro.props;
   }
   {
     name === 'play' && <polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none" />
+  }
+  {
+    name === 'lock' && (
+      <>
+        <rect x="5" y="11" width="14" height="10" rx="2" />
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+      </>
+    )
   }
 </svg>
