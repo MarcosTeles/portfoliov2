@@ -59,6 +59,10 @@ const DICT = {
       reflectionLabel: 'Reflexão / O que faria diferente',
       nextPieceLabel: 'Próxima peça',
       continueCta: 'Continuar',
+      mobileVerticalsBadge: '4 verticais · Mobile',
+      mobileSwipeHint: 'Deslize para comparar os 4 produtos →',
+      prevScreen: 'Tela anterior',
+      nextScreen: 'Próxima tela',
     },
     gallery: {
       prevSlide: 'Slide anterior',
@@ -154,6 +158,10 @@ const DICT = {
       reflectionLabel: 'Reflection / What I would do differently',
       nextPieceLabel: 'Next case study',
       continueCta: 'Continue',
+      mobileVerticalsBadge: '4 verticals · Mobile',
+      mobileSwipeHint: 'Swipe to compare all 4 verticals →',
+      prevScreen: 'Previous screen',
+      nextScreen: 'Next screen',
     },
     gallery: {
       prevSlide: 'Previous slide',

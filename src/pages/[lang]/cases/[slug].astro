@@ -85,6 +85,8 @@ const ui = getUi(lang);
           return (
             <BeforeAfterCompare
               chapterId={block.chapterId}
+              variant={block.variant}
+              blockIndex={idx}
               eyebrow={block.eyebrow?.[lang]}
               title={block.title[lang]}
               subtitle={block.subtitle?.[lang]}

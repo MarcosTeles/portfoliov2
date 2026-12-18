@@ -10,12 +10,22 @@ export interface ChapterMeta {
   label: LocalizedText;
 }
 
+export interface JourneyScreenData {
+  id: string;
+  tag?: LocalizedText;
+  src: string;
+  alt: LocalizedText;
+  caption: LocalizedText;
+}
+
 export interface JourneyPanelData {
   label: LocalizedText;
-  desktopSrc: string;
-  mobileSrc: string;
+  title?: LocalizedText;
+  desktopSrc?: string;
+  mobileSrc?: string;
   caption: LocalizedText;
   accent?: boolean;
+  screens?: JourneyScreenData[];
 }
 
 export type CaseBlock =
@@ -45,6 +55,7 @@ export type CaseBlock =
   | {
       type: 'compare';
       chapterId?: string;
+      variant?: 'desktop-grid' | 'mobile-journey';
       eyebrow?: LocalizedText;
       title: LocalizedText;
       subtitle?: LocalizedText;
@@ -304,51 +315,108 @@ export const CASES: CaseItem[] = [
       {
         type: 'compare',
         chapterId: 'jornada',
+        variant: 'mobile-journey',
         eyebrow: { pt: '05 · JORNADA & CRAFT NA PRÁTICA', en: '05 · JOURNEY & UI CRAFT' },
         title: {
           pt: 'Os 4 passos redesenhados para clareza, rapidez e confiança',
           en: 'The 4 redesigned steps built for clarity, speed, and trust',
         },
         subtitle: {
-          pt: 'Cada etapa abaixo traduz o novo paradigma de fluxo entre busca, escolha, conclusão e aprovação — com telas reais previstas para entrar na etapa de curadoria visual (MUX-3).',
-          en: 'Each step below captures the restructured booking paradigm across search, selection, checkout, and approval — ready for production screenshots in the next curation pass.',
+          pt: 'Cada etapa abaixo foi estruturada para telas mobile — destacando na etapa 02 as 4 verticais de viagem lado a lado (Aéreo, Hotel, Carro e Ônibus). Clique em qualquer tela para ampliar.',
+          en: 'Each step below is framed around mobile layouts — featuring all 4 travel verticals side by side in step 02 (Air, Hotel, Car, and Bus). Click any screen to expand.',
         },
         panels: [
           {
             label: { pt: '01 · INÍCIO DA PESQUISA', en: '01 · SEARCH START' },
-            desktopSrc: '/assets/placeholders/case-desktop-16x10.svg',
-            mobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
+            title: { pt: 'Entrada direta para os 4 produtos', en: 'Direct entry across all 4 verticals' },
+            desktopSrc: '/assets/placeholders/mobile-onfly-search.svg',
+            mobileSrc: '/assets/placeholders/mobile-onfly-search.svg',
             caption: {
-              pt: 'Entrada direta para Avião, Hotel, Carro e Ônibus com parâmetros claros e foco imediato na próxima viagem.',
-              en: 'Direct entry into Air, Hotel, Car, and Bus with crisp parameters focused on immediate trip setup.',
+              pt: 'Abas claras para Avião, Hotel, Carro e Ônibus com campos enxutos e foco imediato na próxima viagem.',
+              en: 'Clear tabs for Air, Hotel, Car, and Bus with streamlined inputs focused on immediate trip setup.',
             },
           },
           {
             label: { pt: '02 · ANÁLISE E ESCOLHA DE RESERVAS', en: '02 · ANALYSIS & SELECTION' },
-            desktopSrc: '/assets/placeholders/compare-before-16x10.svg',
-            mobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
+            title: { pt: 'Comparação clara para cada tipo de viagem', en: 'Clear comparison tailored to each travel vertical' },
             caption: {
-              pt: 'Hierarquia enxuta destacando preço, benefício e tempo restante de oferta para reduzir ansiedade na escolha.',
-              en: 'Clean hierarchy highlighting price, value, and remaining fare window to eliminate decision friction.',
+              pt: 'Um mesmo modelo mental adaptado aos critérios de decisão de cada produto, mantendo preço, política e tempo de oferta fáceis de escanear.',
+              en: 'One consistent mental model adapted to each vertical’s decision criteria, keeping fare, policy, and timer details easy to scan.',
             },
             accent: true,
+            screens: [
+              {
+                id: 'air',
+                tag: { pt: 'Aéreo', en: 'Air' },
+                src: '/assets/placeholders/mobile-onfly-air.svg',
+                alt: {
+                  pt: 'Tela mobile de análise e escolha de voos na Onfly',
+                  en: 'Onfly mobile flight comparison and selection screen',
+                },
+                caption: {
+                  pt: 'Horários, escalas, bagagem e contador de tarifa visíveis sem poluição visual.',
+                  en: 'Times, stops, baggage, and live fare timer scannable at a glance.',
+                },
+              },
+              {
+                id: 'hotel',
+                tag: { pt: 'Hotel', en: 'Hotel' },
+                src: '/assets/placeholders/mobile-onfly-hotel.svg',
+                alt: {
+                  pt: 'Tela mobile de análise e escolha de hotéis na Onfly',
+                  en: 'Onfly mobile hotel comparison and selection screen',
+                },
+                caption: {
+                  pt: 'Diária, localização e política de cancelamento organizados para decisão rápida.',
+                  en: 'Nightly rate, location, and cancellation rules structured for fast choice.',
+                },
+              },
+              {
+                id: 'car',
+                tag: { pt: 'Carro', en: 'Car' },
+                src: '/assets/placeholders/mobile-onfly-car.svg',
+                alt: {
+                  pt: 'Tela mobile de análise e escolha de carros na Onfly',
+                  en: 'Onfly mobile car rental comparison and selection screen',
+                },
+                caption: {
+                  pt: 'Categoria do veículo, quilometragem livre e condições da locadora em destaque.',
+                  en: 'Vehicle group, unlimited mileage, and rental terms up front.',
+                },
+              },
+              {
+                id: 'bus',
+                tag: { pt: 'Ônibus', en: 'Bus' },
+                src: '/assets/placeholders/mobile-onfly-bus.svg',
+                alt: {
+                  pt: 'Tela mobile de análise e escolha de passagens de ônibus na Onfly',
+                  en: 'Onfly mobile bus route comparison and selection screen',
+                },
+                caption: {
+                  pt: 'Classe de assento, terminais de embarque e tarifa clara sem ruído extra.',
+                  en: 'Seat class, boarding terminals, and clear fare comparison.',
+                },
+              },
+            ],
           },
           {
             label: { pt: '03 · CHECKOUT', en: '03 · CHECKOUT' },
-            desktopSrc: '/assets/placeholders/case-desktop-16x10.svg',
-            mobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
+            title: { pt: 'Confirmação sem idas e vindas', en: 'Frictionless confirmation' },
+            desktopSrc: '/assets/placeholders/mobile-onfly-checkout.svg',
+            mobileSrc: '/assets/placeholders/mobile-onfly-checkout.svg',
             caption: {
-              pt: 'Resumo objetivo da reserva e validação de políticas antes da confirmação, evitando idas e vindas.',
-              en: 'Focused booking summary and clear policy validation right before confirmation.',
+              pt: 'Resumo objetivo da reserva, validação de política e dados preenchidos antes do envio.',
+              en: 'Focused booking summary, policy validation, and prefilled traveler info before confirming.',
             },
           },
           {
             label: { pt: '04 · ACOMPANHAMENTO E APROVAÇÃO', en: '04 · TRACKING & APPROVAL' },
-            desktopSrc: '/assets/placeholders/compare-before-16x10.svg',
-            mobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
+            title: { pt: 'Aprovação ágil para o gestor', en: 'Fast approval for managers' },
+            desktopSrc: '/assets/placeholders/mobile-onfly-approval.svg',
+            mobileSrc: '/assets/placeholders/mobile-onfly-approval.svg',
             caption: {
-              pt: 'Visão rápida para o gestor da empresa cliente decidir aprovações sem travar deslocamentos da equipe.',
-              en: 'Scannable view helping client company managers approve travel swiftly without blocking teams.',
+              pt: 'Contexto de custo vs. teto da política para decidir rápido sem travar a equipe.',
+              en: 'Cost-versus-policy context helping managers approve swiftly without blocking teams.',
             },
             accent: true,
           },

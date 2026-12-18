@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 820" width="390" height="820" role="img" aria-label="Onfly Mobile — Acompanhamento e Aprovação">
+  <rect width="390" height="820" fill="#f5f5f4"/>
+  <!-- Status bar -->
+  <rect x="24" y="18" width="44" height="10" rx="5" fill="#cbd5e1"/>
+  <rect x="135" y="12" width="120" height="22" rx="11" fill="#e2e8f0"/>
+  <rect x="322" y="18" width="44" height="10" rx="5" fill="#cbd5e1"/>
+
+  <!-- Header -->
+  <text x="24" y="70" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#1d4ed8">GESTOR · APROVAÇÕES</text>
+  <text x="24" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#0f172a">Pendentes de decisão</text>
+
+  <!-- Main pending card -->
+  <rect x="24" y="122" width="342" height="318" rx="20" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="42" y="140" width="110" height="22" rx="11" fill="#eff6ff"/>
+  <text x="97" y="155" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#1d4ed8">NA POLÍTICA</text>
+  <text x="348" y="155" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#64748b">HÁ 12 MIN</text>
+
+  <text x="42" y="192" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#0f172a">BH → São Paulo</text>
+  <text x="42" y="212" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748b">Aéreo + Hotel · 14–16 mai</text>
+
+  <!-- Summary stats inside approval card -->
+  <rect x="42" y="232" width="145" height="62" rx="12" fill="#fafaf9" stroke="#e7e5e4" stroke-width="1"/>
+  <text x="56" y="254" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#64748b">TOTAL</text>
+  <text x="56" y="278" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f172a">R$ 1.658</text>
+
+  <rect x="203" y="232" width="145" height="62" rx="12" fill="#fafaf9" stroke="#e7e5e4" stroke-width="1"/>
+  <text x="217" y="254" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#64748b">TETO</text>
+  <text x="217" y="278" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1d4ed8">R$ 1.900</text>
+
+  <line x1="42" y1="312" x2="348" y2="312" stroke="#e7e5e4" stroke-width="1"/>
+  <text x="42" y="336" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">Motivo: Reunião presencial cliente SP</text>
+
+  <!-- Quick action buttons -->
+  <rect x="42" y="366" width="145" height="48" rx="12" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1.5"/>
+  <text x="114.5" y="395" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#334155">Revisar</text>
+
+  <rect x="203" y="366" width="145" height="48" rx="12" fill="#1d4ed8"/>
+  <text x="275.5" y="395" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Aprovar</text>
+
+  <!-- Recent status timeline -->
+  <text x="24" y="476" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#64748b">ACOMPANHAMENTO</text>
+  <rect x="24" y="494" width="342" height="106" rx="18" fill="#ffffff" stroke="#e7e5e4" stroke-width="1.5"/>
+  <circle cx="48" cy="528" r="7" fill="#1d4ed8"/>
+  <text x="68" y="532" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Solicitação enviada pelo viajante</text>
+  <line x1="48" y1="539" x2="48" y2="564" stroke="#cbd5e1" stroke-width="2"/>
+  <circle cx="48" cy="571" r="7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+  <text x="68" y="575" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#64748b">Aguardando aprovação do gestor</text>
+
+  <!-- Second queued card -->
+  <rect x="24" y="618" width="342" height="122" rx="18" fill="#ffffff" stroke="#e7e5e4" stroke-width="1.5"/>
+  <rect x="42" y="638" width="94" height="20" rx="10" fill="#f5f5f4"/>
+  <text x="89" y="652" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#475569">CARRO · RJ</text>
+  <rect x="42" y="672" width="168" height="14" rx="6" fill="#0f172a" fill-opacity="0.16"/>
+  <rect x="42" y="698" width="120" height="10" rx="5" fill="#64748b" fill-opacity="0.22"/>
+  <text x="348" y="704" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0f172a">R$ 276</text>
+
+  <rect x="135" y="794" width="120" height="5" rx="2.5" fill="#94a3b8"/>
+</svg>
