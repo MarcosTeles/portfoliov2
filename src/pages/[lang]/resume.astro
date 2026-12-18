@@ -78,30 +78,27 @@ function getAttachedCases(slugs?: string[]) {
                 </ul>
 
                 {attachedCases.length > 0 && (
-                  <div class="no-print mt-5 space-y-2.5 border-t border-[var(--border-default)] pt-4">
-                    <span class="type-tag block">{ui.resume.attachedCasesLabel}</span>
-                    <div class="flex flex-wrap gap-3">
-                      {attachedCases.map((cs) => (
-                        <a
-                          href={`/${lang}/cases/${cs.slug}/`}
-                          aria-label={cs.title[lang]}
-                          class="group relative block aspect-[16/10] w-[220px] overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] transition-colors hover:border-[var(--border-accent)]"
-                        >
-                          <img
-                            src={cs.coverDesktopSrc}
-                            alt=""
-                            loading="lazy"
-                            decoding="async"
-                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                          />
-                          <div class="resume-case-overlay absolute inset-0 flex items-end bg-[#0c0a09]/85 p-3.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                            <span class="line-clamp-3 font-sans text-base leading-snug font-semibold text-[#fafaf9]">
-                              {cs.title[lang]}
-                            </span>
-                          </div>
-                        </a>
-                      ))}
-                    </div>
+                  <div class="no-print mt-5 flex flex-wrap gap-3">
+                    {attachedCases.map((cs) => (
+                      <a
+                        href={`/${lang}/cases/${cs.slug}/`}
+                        aria-label={cs.title[lang]}
+                        class="group relative block aspect-[16/10] w-[220px] overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] transition-colors hover:border-[var(--border-accent)]"
+                      >
+                        <img
+                          src={cs.coverDesktopSrc}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                        <div class="resume-case-overlay absolute inset-0 flex items-end bg-[#0c0a09]/85 p-3.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                          <span class="line-clamp-3 font-sans text-base leading-snug font-semibold text-[#fafaf9]">
+                            {cs.title[lang]}
+                          </span>
+                        </div>
+                      </a>
+                    ))}
                   </div>
                 )}
               </section>
