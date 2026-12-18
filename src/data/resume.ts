@@ -49,7 +49,7 @@ const RESUME_CONTENT: Record<Lang, ResumeData> = {
         company: 'MaxTrack · B2B SaaS, Gestão Operacional de Frotas',
         role: 'Product Designer',
         period: 'Fev 2026 – Presente',
-        location: 'Belo Horizonte, MG · Híbrido',
+        location: 'Nova Lima, MG · Presencial',
         context:
           'Plataforma integrada de hardware e software para gestão operacional (ecossistema de 4 produtos com 3 times ágeis).',
         ndaRestricted: true,
@@ -183,7 +183,7 @@ const RESUME_CONTENT: Record<Lang, ResumeData> = {
         company: 'MaxTrack · B2B SaaS, Fleet Operational Management',
         role: 'Product Designer',
         period: 'Feb 2026 – Present',
-        location: 'Belo Horizonte, Brazil · Hybrid',
+        location: 'Nova Lima, Brazil · On-site',
         context:
           'Integrated hardware and software operational platform (4-product ecosystem across 3 agile squads).',
         ndaRestricted: true,

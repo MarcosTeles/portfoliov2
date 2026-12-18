@@ -23,13 +23,19 @@ function getAttachedCases(slugs?: string[]) {
 
 <BaseLayout lang={lang} title={`${ui.nav.resume} · Marcos Teles`} currentPath={`/${lang}/resume/`} showBack={true}>
   <article class="axis-container pt-8 md:pt-10">
-    {/* Header do Currículo (sem meta-rótulo superior, com respiro entre blocos de contato) */}
-    <header class="flex flex-col justify-between gap-6 border-b border-[var(--border-default)] pb-10 md:flex-row md:items-end">
-      <div class="space-y-4">
-        <div class="space-y-2">
-          <h1 class="type-display m-0">{ui.resume.title}</h1>
-          <p class="type-lead m-0 text-[var(--text-secondary)]">{ui.resume.roleSubtitle}</p>
+    {/* Header do Currículo: botão alinhado ao topo direito do nome dentro da largura do conteúdo */}
+    <header class="flex flex-col gap-5 border-b border-[var(--border-default)] pb-10">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-start">
+        <h1 class="type-display m-0">{ui.resume.title}</h1>
+        <div class="no-print shrink-0">
+          <Button id="resume-pdf-btn" variant="primary">
+            <span>{ui.resume.downloadPdf}</span>
+          </Button>
         </div>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <p class="type-lead m-0 max-w-[68ch] text-[var(--text-secondary)]">{ui.resume.roleSubtitle}</p>
 
         <ul class="type-tag m-0 flex list-none flex-wrap items-center gap-x-3 gap-y-2 p-0 text-[var(--text-muted)]">
           <li>{ui.resume.locationOnly}</li>
@@ -61,22 +67,16 @@ function getAttachedCases(slugs?: string[]) {
           </li>
         </ul>
       </div>
-
-      <div class="no-print shrink-0">
-        <Button id="resume-pdf-btn" variant="primary">
-          <span>{ui.resume.downloadPdf}</span>
-        </Button>
-      </div>
     </header>
 
     {/* Resumo Profissional */}
-    <section class="max-w-[72ch] space-y-5 pt-10">
+    <section class="flex max-w-[72ch] flex-col gap-6 pt-10">
       <h2 class="type-eyebrow m-0">{ui.resume.summaryTitle}</h2>
       <p class="type-body m-0">{resume.summary}</p>
     </section>
 
     {/* Experiência Profissional */}
-    <section class="space-y-6 pt-12">
+    <section class="flex flex-col gap-6 pt-12">
       <h2 class="type-eyebrow m-0">{ui.resume.experienceTitle}</h2>
 
       <div class="flex flex-col gap-8">
@@ -154,10 +154,10 @@ function getAttachedCases(slugs?: string[]) {
     </section>
 
     {/* Competências & Formação (Coluna única sequencial) */}
-    <div class="space-y-12 pt-12">
-      <section class="space-y-5">
+    <div class="flex flex-col gap-12 pt-12">
+      <section class="flex flex-col gap-6">
         <h2 class="type-eyebrow m-0">{ui.resume.skillsTitle}</h2>
-        <div class="space-y-4">
+        <div class="flex flex-col gap-4">
           {
             resume.skillGroups.map((group) => (
               <div class="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
@@ -169,7 +169,7 @@ function getAttachedCases(slugs?: string[]) {
         </div>
       </section>
 
-      <section class="space-y-5">
+      <section class="flex flex-col gap-6">
         <h2 class="type-eyebrow m-0">{ui.resume.educationTitle}</h2>
         <ul class="m-0 flex list-none flex-col gap-3 p-0">
           {
@@ -183,7 +183,7 @@ function getAttachedCases(slugs?: string[]) {
         </ul>
       </section>
 
-      <section class="space-y-5">
+      <section class="flex flex-col gap-6">
         <h2 class="type-eyebrow m-0">{ui.resume.languagesTitle}</h2>
         <div class="flex flex-wrap gap-2">
           {
