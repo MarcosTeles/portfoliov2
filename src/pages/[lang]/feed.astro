@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FeedPostRow from '../../components/ui/FeedPostRow.astro';
+import CharacterAvatar from '../../components/ui/CharacterAvatar.astro';
 import { LANGUAGES, getUi, type Lang } from '../../i18n/ui';
 import { getPublishedFeed, isFeedPublished } from '../../config/releases';
 import { PERSONAS, type PersonaHandle } from '../../data/feed';
@@ -23,75 +25,117 @@ const personaHandles = Object.keys(PERSONAS) as PersonaHandle[];
       <p class="type-lead m-0">{ui.feed.subtitle}</p>
     </div>
 
-    {/* Filtro por Persona */}
-    <div class="flex flex-wrap gap-2" role="group" aria-label={ui.feed.title}>
-      <button
-        type="button"
-        data-feed-filter="all"
-        aria-pressed="true"
-        class="feed-filter-btn type-tag cursor-pointer rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-inverse)] px-3.5 py-1.5 text-[var(--text-inverse)]"
-      >
-        {ui.feed.allFilter}
-      </button>
-      {
-        personaHandles.map((handle) => (
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      {/* Coluna Principal: Filtros curtos + Timeline contínua estilo Twitter */}
+      <div class="space-y-4 lg:col-span-8">
+        <div class="flex flex-wrap gap-2" role="group" aria-label={ui.feed.title}>
           <button
             type="button"
-            data-feed-filter={handle}
-            aria-pressed="false"
-            class="feed-filter-btn type-tag cursor-pointer rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            data-feed-filter="all"
+            aria-pressed="true"
+            class="feed-filter-btn type-tag cursor-pointer rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-inverse)] px-3.5 py-1.5 text-[var(--text-inverse)]"
           >
-            {PERSONAS[handle].at} · {PERSONAS[handle].role[lang]}
+            {ui.feed.allFilter}
           </button>
-        ))
-      }
-    </div>
+          {
+            personaHandles.map((handle) => (
+              <button
+                type="button"
+                data-feed-filter={handle}
+                aria-pressed="false"
+                class="feed-filter-btn type-tag cursor-pointer rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              >
+                {PERSONAS[handle].at} · {PERSONAS[handle].shortBadge[lang]}
+              </button>
+            ))
+          }
+        </div>
 
-    <div class="flex max-w-[68ch] flex-col gap-4 pt-2" data-feed-list>
-      {
-        posts.map((post) => {
-          const p = PERSONAS[post.persona];
-          return (
-            <article
-              data-post-persona={post.persona}
-              class="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5"
-            >
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="type-ui text-[var(--text-primary)]">{p.displayName}</span>
-                  <span class="type-tag text-[var(--text-accent)]">{p.at}</span>
-                </div>
-                <span class="type-tag tabular-nums">{post.topic[lang]} · {post.date}</span>
-              </div>
-              <p class="type-body m-0">{post.body[lang]}</p>
-            </article>
-          );
-        })
-      }
+        <div
+          data-feed-list
+          data-filtered="false"
+          class="divide-y divide-[var(--border-default)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)]"
+        >
+          {
+            posts.map((post, idx) => {
+              const nextPost = posts[idx + 1];
+              const hasThreadBelow = Boolean(nextPost && nextPost.replyToHandle === post.persona);
+              return <FeedPostRow post={post} lang={lang} hasThreadBelow={hasThreadBelow} />;
+            })
+          }
+        </div>
+      </div>
+
+      {/* Lateral: Elenco de Personagens (clique também filtra) */}
+      <aside class="flex flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 lg:sticky lg:top-24 lg:col-span-4">
+        <span class="type-eyebrow">{ui.feed.charactersTitle}</span>
+        <div class="flex flex-col gap-2">
+          {
+            personaHandles.map((handle) => {
+              const c = PERSONAS[handle];
+              return (
+                <button
+                  type="button"
+                  data-feed-filter={handle}
+                  class="flex cursor-pointer items-start gap-3 rounded-[var(--radius-sm)] border border-transparent p-2 text-left transition-colors hover:border-[var(--border-default)] hover:bg-[var(--bg-subtle)]/60"
+                >
+                  <CharacterAvatar kind={c.avatarKind} size={36} />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="type-ui text-[var(--text-primary)]">{c.displayName}</span>
+                      <span class="type-tag text-[var(--text-accent)]">{c.at}</span>
+                      <span class="type-tag rounded-[var(--radius-pill)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[var(--text-muted)]">
+                        {c.shortBadge[lang]}
+                      </span>
+                    </div>
+                    <p class="type-tag m-0 mt-0.5 font-sans font-normal text-[var(--text-secondary)]">
+                      {c.bio[lang]}
+                    </p>
+                  </div>
+                </button>
+              );
+            })
+          }
+        </div>
+      </aside>
     </div>
   </section>
 </BaseLayout>
 
+<style>
+  [data-feed-list][data-filtered='true'] :global(.feed-thread-line) {
+    display: none;
+  }
+</style>
+
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-feed-filter]');
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-feed-filter]');
+  const pillButtons = document.querySelectorAll<HTMLButtonElement>('.feed-filter-btn[data-feed-filter]');
+  const listEl = document.querySelector<HTMLElement>('[data-feed-list]');
   const posts = document.querySelectorAll<HTMLElement>('[data-post-persona]');
 
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.dataset.feedFilter || 'all';
-      buttons.forEach((b) => {
-        const active = b === btn;
-        b.setAttribute('aria-pressed', String(active));
-        b.classList.toggle('bg-[var(--bg-inverse)]', active);
-        b.classList.toggle('text-[var(--text-inverse)]', active);
-        b.classList.toggle('bg-[var(--bg-surface)]', !active);
-        b.classList.toggle('text-[var(--text-muted)]', !active);
-      });
+  const applyFilter = (filter: string) => {
+    if (listEl) listEl.dataset.filtered = filter === 'all' ? 'false' : 'true';
 
-      posts.forEach((post) => {
-        const match = filter === 'all' || post.dataset.postPersona === filter;
-        post.hidden = !match;
-      });
+    pillButtons.forEach((b) => {
+      const active = b.dataset.feedFilter === filter;
+      b.setAttribute('aria-pressed', String(active));
+      b.classList.toggle('bg-[var(--bg-inverse)]', active);
+      b.classList.toggle('text-[var(--text-inverse)]', active);
+      b.classList.toggle('bg-[var(--bg-surface)]', !active);
+      b.classList.toggle('text-[var(--text-muted)]', !active);
+    });
+
+    posts.forEach((post) => {
+      const match = filter === 'all' || post.dataset.postPersona === filter;
+      post.hidden = !match;
+    });
+  };
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chosen = btn.dataset.feedFilter || 'all';
+      applyFilter(chosen);
     });
   });
 </script>

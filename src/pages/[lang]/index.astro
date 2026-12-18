@@ -4,6 +4,8 @@ import Button from '../../components/ui/Button.astro';
 import CaseCard from '../../components/ui/CaseCard.astro';
 import WipShortCard from '../../components/ui/WipShortCard.astro';
 import GallerySliderLightbox from '../../components/GallerySliderLightbox.astro';
+import FeedPostRow from '../../components/ui/FeedPostRow.astro';
+import CharacterAvatar from '../../components/ui/CharacterAvatar.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { LANGUAGES, getUi, type Lang } from '../../i18n/ui';
 import {
@@ -15,7 +17,7 @@ import {
   getPublishedFeed,
   isFeedPublished,
 } from '../../config/releases';
-import { PERSONAS } from '../../data/feed';
+import { PERSONAS, type PersonaHandle } from '../../data/feed';
 
 export function getStaticPaths() {
   return LANGUAGES.map((lang) => ({ params: { lang } }));
@@ -30,6 +32,8 @@ const publishedWips = getPublishedWips();
 const publishedGallery = getPublishedGallery();
 const showWipGallerySection = hasPublishedWipOrGallery();
 const publishedFeed = getPublishedFeed();
+const previewPosts = publishedFeed.slice(0, 4);
+const personaHandles = Object.keys(PERSONAS) as PersonaHandle[];
 const showFeedSection = isFeedPublished();
 ---
 
@@ -131,19 +135,42 @@ const showFeedSection = isFeedPublished();
           </Button>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {publishedFeed.slice(0, 3).map((post) => {
-            const persona = PERSONAS[post.persona];
-            return (
-              <article class="flex flex-col gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="type-tag text-[var(--text-accent)]">{persona.at}</span>
-                  <span class="type-tag tabular-nums">{post.date}</span>
-                </div>
-                <p class="type-body m-0">{post.body[lang]}</p>
-              </article>
-            );
-          })}
+        <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+          {/* Feed estilo Twitter contínuo */}
+          <div class="divide-y divide-[var(--border-default)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] lg:col-span-8">
+            {previewPosts.map((post, idx) => {
+              const nextPost = previewPosts[idx + 1];
+              const hasThreadBelow = Boolean(nextPost && nextPost.replyToHandle === post.persona);
+              return <FeedPostRow post={post} lang={lang} hasThreadBelow={hasThreadBelow} />;
+            })}
+          </div>
+
+          {/* Elenco lúdico dos personagens */}
+          <aside class="flex flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 lg:col-span-4">
+            <span class="type-eyebrow">{ui.feed.charactersTitle}</span>
+            <ul class="m-0 flex list-none flex-col gap-3 p-0">
+              {personaHandles.map((handle) => {
+                const c = PERSONAS[handle];
+                return (
+                  <li class="flex items-start gap-3">
+                    <CharacterAvatar kind={c.avatarKind} size={36} />
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="type-ui text-[var(--text-primary)]">{c.displayName}</span>
+                        <span class="type-tag text-[var(--text-accent)]">{c.at}</span>
+                        <span class="type-tag rounded-[var(--radius-pill)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[var(--text-muted)]">
+                          {c.shortBadge[lang]}
+                        </span>
+                      </div>
+                      <p class="type-tag m-0 mt-0.5 font-sans font-normal text-[var(--text-secondary)]">
+                        {c.bio[lang]}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </aside>
         </div>
       </section>
     )

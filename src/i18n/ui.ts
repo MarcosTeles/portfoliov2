@@ -78,8 +78,10 @@ const DICT = {
     feed: {
       eyebrow: 'DIÁRIO DE PRODUTO & PERSONAS',
       title: 'Sobre & Notas',
-      subtitle: 'Diálogos curtos entre produto, design, engenharia e usuário sobre decisões reais de interface.',
+      subtitle: 'Conversas curtas entre personagens de produto, design, código e usuário real.',
       allFilter: 'Todos',
+      replyingTo: 'Em resposta a',
+      charactersTitle: 'Personagens do feed',
     },
     footer: {
       availability: 'Disponível para posições remotas (Brasil e Exterior) · B2B SaaS, Design Systems & IA.',
@@ -161,8 +163,10 @@ const DICT = {
     feed: {
       eyebrow: 'PRODUCT JOURNAL & PERSONAS',
       title: 'About & Notes',
-      subtitle: 'Short notes from product, design, engineering, and user perspectives on real interface decisions.',
+      subtitle: 'Short threads between product, design, engineering, and end-user characters.',
       allFilter: 'All',
+      replyingTo: 'Replying to',
+      charactersTitle: 'Feed characters',
     },
     footer: {
       availability: 'Open to remote roles (Global & Brazil) · B2B SaaS, Design Systems & AI.',

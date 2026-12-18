@@ -7,7 +7,9 @@ export interface PersonaInfo {
   handle: PersonaHandle;
   displayName: string;
   at: string;
-  role: LocalizedText;
+  shortBadge: LocalizedText;
+  bio: LocalizedText;
+  avatarKind: PersonaHandle;
 }
 
 export interface FeedPost {
@@ -15,7 +17,9 @@ export interface FeedPost {
   published: boolean;
   persona: PersonaHandle;
   date: string;
-  topic: LocalizedText;
+  shortDate: LocalizedText;
+  tag: string;
+  replyToHandle?: PersonaHandle;
   body: Record<Lang, string>;
 }
 
@@ -24,60 +28,97 @@ export const PERSONAS: Record<PersonaHandle, PersonaInfo> = {
     handle: 'marcos',
     displayName: 'Marcos Teles',
     at: '@marcos',
-    role: { pt: 'Product & Trade-offs', en: 'Product & Trade-offs' },
+    shortBadge: { pt: 'Host', en: 'Host' },
+    bio: {
+      pt: 'Faz as perguntas difíceis antes de abrir o Figma.',
+      en: 'Asks the hard product questions before opening Figma.',
+    },
+    avatarKind: 'marcos',
   },
   design: {
     handle: 'design',
-    displayName: 'Lente Design',
-    at: '@design',
-    role: { pt: 'Craft, Hierarquia & WCAG', en: 'Craft, Hierarchy & WCAG' },
+    displayName: 'Pixel',
+    at: '@pixel',
+    shortBadge: { pt: 'Design', en: 'Design' },
+    bio: {
+      pt: 'Fiscal de contraste, grade e respiro visual.',
+      en: 'Keeper of contrast, rhythm, and visual craft.',
+    },
+    avatarKind: 'design',
   },
   dev: {
     handle: 'dev',
-    displayName: 'Lente Engenharia',
-    at: '@dev',
-    role: { pt: 'Tokens, HTML & Performance', en: 'Tokens, HTML & Performance' },
+    displayName: 'Bit',
+    at: '@bit',
+    shortBadge: { pt: 'Dev', en: 'Dev' },
+    bio: {
+      pt: 'Alérgico a código morto, CSS solto e div inútil.',
+      en: 'Allergic to dead HTML, ad-hoc CSS, and bloat.',
+    },
+    avatarKind: 'dev',
   },
   usuario: {
     handle: 'usuario',
-    displayName: 'Lente Usuário',
-    at: '@usuario',
-    role: { pt: 'Uso real sob pressão', en: 'Real-world pressure' },
+    displayName: 'Cris',
+    at: '@cris',
+    shortBadge: { pt: 'Usuário', en: 'User' },
+    bio: {
+      pt: 'Usa o sistema com pressa no celular e no desktop.',
+      en: 'Uses the product in a hurry on phone and desktop.',
+    },
+    avatarKind: 'usuario',
   },
 };
 
 export const FEED_POSTS: FeedPost[] = [
   {
-    id: 'note-zero-hidden-html',
+    id: 'note-marcos-cut',
+    published: false,
+    persona: 'marcos',
+    date: '2026-12-17',
+    shortDate: { pt: '17 dez', en: 'Dec 17' },
+    tag: '#escopo',
+    body: {
+      pt: 'Regra nova do portfólio: se uma seção ainda está vazia, não escondemos com CSS — ela nem existe no HTML até ficar pronta.',
+      en: 'New portfolio rule: if a section has no real work yet, we do not hide it with CSS — it stays out of the HTML until ready.',
+    },
+  },
+  {
+    id: 'note-bit-clean-build',
     published: false,
     persona: 'dev',
     date: '2026-12-17',
-    topic: { pt: 'Build limpo', en: 'Clean build' },
+    shortDate: { pt: '17 dez', en: 'Dec 17' },
+    tag: '#build',
+    replyToHandle: 'marcos',
     body: {
-      pt: 'Se uma seção ainda não está pronta, ela não entra escondida no CSS com display: none — ela simplesmente não é compilada para o HTML até existir de verdade.',
-      en: 'If a section has no published content yet, we never hide it with display: none — Astro simply omits it from the static HTML until shipped.',
+      pt: 'Amém! Sem display: none maquiando rascunho. Menos bytes no ar e deploy limpo no servidor ARM64.',
+      en: 'Thank you! Zero display: none masking drafts. Lighter pages and clean static builds straight to ARM64.',
     },
   },
   {
-    id: 'note-4-sizes',
+    id: 'note-pixel-4-sizes',
     published: false,
     persona: 'design',
     date: '2026-12-17',
-    topic: { pt: 'Escala tipográfica', en: 'Type scale' },
+    shortDate: { pt: '17 dez', en: 'Dec 17' },
+    tag: '#ui',
     body: {
-      pt: 'Travamos a tipografia inteira em 4 tamanhos (12, 16, 24 e 36px). O contraste de leitura agora vem de peso, espaçamento e cor semântica — não de 14 tamanhos soltos.',
-      en: 'Locked the entire system to 4 font sizes (12, 16, 24, 36px). Hierarchy comes from weight, rhythm, and semantic contrast instead of a dozen arbitrary sizes.',
+      pt: 'Travei toda a tipografia em só 4 tamanhos (12, 16, 24 e 36px). Agora o peso e a cor fazem o trabalho pesado sem bagunça visual.',
+      en: 'Locked the whole type scale to just 4 sizes (12, 16, 24, 36px). Weight and contrast do the heavy lifting now.',
     },
   },
   {
-    id: 'note-4x5-mobile',
+    id: 'note-cris-4x5-mobile',
     published: false,
     persona: 'usuario',
     date: '2026-12-17',
-    topic: { pt: 'Leitura no celular', en: 'Mobile reading' },
+    shortDate: { pt: '17 dez', en: 'Dec 17' },
+    tag: '#mobile',
+    replyToHandle: 'design',
     body: {
-      pt: 'No celular, print 16:10 encolhido vira borrão ilegível. Com <picture>, o mobile recebe recorte vertical 4:5 colado nas bordas para enxergar a interface sem dar zoom.',
-      en: 'Shrinking a 16:10 desktop screenshot onto a phone makes text unreadable. <picture> swaps in an edge-to-edge 4:5 crop tailored for mobile.',
+      pt: 'E valeu por trocar os prints deitados no celular por imagens 4:5 coladas na tela! Dá pra ler tudo sem dar pinça.',
+      en: 'And thanks for swapping wide desktop shots on mobile for edge-to-edge 4:5 crops! I can actually read them without pinching.',
     },
   },
 ];

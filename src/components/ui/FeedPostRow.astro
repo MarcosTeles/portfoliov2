@@ -1,0 +1,60 @@
+---
+import CharacterAvatar from './CharacterAvatar.astro';
+import { PERSONAS, type FeedPost } from '../../data/feed';
+import { getUi, type Lang } from '../../i18n/ui';
+
+interface Props {
+  post: FeedPost;
+  lang: Lang;
+  hasThreadBelow?: boolean;
+  interactiveTagFilter?: boolean;
+}
+
+const { post, lang, hasThreadBelow = false } = Astro.props;
+const ui = getUi(lang);
+const persona = PERSONAS[post.persona];
+const replyTarget = post.replyToHandle ? PERSONAS[post.replyToHandle] : null;
+---
+
+<article
+  data-post-persona={post.persona}
+  class="flex gap-3 p-4 transition-colors hover:bg-[var(--bg-subtle)]/45 md:px-5 md:py-4"
+>
+  {/* Left Gutter: Avatar + Twitter-style vertical thread line when followed by a direct reply */}
+  <div class="flex flex-col items-center">
+    <CharacterAvatar kind={persona.avatarKind} size={40} />
+    {hasThreadBelow && (
+      <div class="feed-thread-line mt-2 w-0.5 flex-1 rounded-full bg-[var(--border-strong)]" aria-hidden="true" />
+    )}
+  </div>
+
+  {/* Right Column: Handle Meta, Optional Reply Context, Body & Short Hashtag */}
+  <div class="min-w-0 flex-1 space-y-1.5">
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <span class="type-ui text-[var(--text-primary)]">{persona.displayName}</span>
+      <span class="type-tag text-[var(--text-accent)]">{persona.at}</span>
+      <span class="type-tag rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[var(--text-secondary)]">
+        {persona.shortBadge[lang]}
+      </span>
+      <span class="type-tag" aria-hidden="true">·</span>
+      <time datetime={post.date} class="type-tag tabular-nums">{post.shortDate[lang]}</time>
+    </div>
+
+    {
+      replyTarget && (
+        <p class="type-tag m-0 text-[var(--text-muted)]">
+          {ui.feed.replyingTo}{' '}
+          <span class="text-[var(--text-accent)]">{replyTarget.at}</span>
+        </p>
+      )
+    }
+
+    <p class="type-body m-0">{post.body[lang]}</p>
+
+    <div class="pt-0.5">
+      <span class="type-tag inline-block rounded-[var(--radius-pill)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[var(--text-muted)]">
+        {post.tag}
+      </span>
+    </div>
+  </div>
+</article>
