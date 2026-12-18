@@ -1,79 +1,61 @@
 ---
+import type { LocalizedText } from '../../data/cases';
+import type { Lang } from '../../i18n/ui';
+
+export interface JourneyPanel {
+  label: LocalizedText;
+  desktopSrc: string;
+  mobileSrc: string;
+  caption: LocalizedText;
+  accent?: boolean;
+}
+
 interface Props {
   chapterId?: string;
   eyebrow?: string;
   title: string;
-  leftLabel: string;
-  leftDesktopSrc: string;
-  leftMobileSrc: string;
-  leftCaption: string;
-  rightLabel: string;
-  rightDesktopSrc: string;
-  rightMobileSrc: string;
-  rightCaption: string;
+  subtitle?: string;
+  panels: JourneyPanel[];
+  lang: Lang;
 }
 
-const {
-  chapterId,
-  eyebrow,
-  title,
-  leftLabel,
-  leftDesktopSrc,
-  leftMobileSrc,
-  leftCaption,
-  rightLabel,
-  rightDesktopSrc,
-  rightMobileSrc,
-  rightCaption,
-} = Astro.props;
+const { chapterId, eyebrow, title, subtitle, panels, lang } = Astro.props;
 ---
 
-{/* Breakout 1200px no desktop (fiel ao Bloco 04 1200px do Figma) */}
+{/* Breakout 1200px no desktop (grade 2×2 para os 4 passos de craft ou 2 colunas para antes/depois) */}
 <section id={chapterId} tabindex={chapterId ? -1 : undefined} class="breakout-container scroll-mt-36 pt-12 md:pt-14">
   <div class="flex flex-col gap-6 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 md:p-8">
     <div class="flex flex-col gap-2">
       {eyebrow && <span class="type-eyebrow block">{eyebrow}</span>}
       <h2 class="type-h2 m-0">{title}</h2>
+      {subtitle && <p class="type-body m-0 max-w-[70ch]">{subtitle}</p>}
     </div>
 
     <div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-6">
-      <figure class="m-0 flex flex-col gap-3">
-        <div class="-mx-4 overflow-hidden border-y border-[var(--border-default)] bg-[var(--bg-subtle)] md:mx-0 md:rounded-[var(--radius-sm)] md:border">
-          <picture>
-            <source media="(max-width: 767px)" srcset={leftMobileSrc} />
-            <img
-              src={leftDesktopSrc}
-              alt={leftCaption}
-              loading="lazy"
-              decoding="async"
-              class="aspect-[4/5] w-full object-cover md:aspect-[16/10]"
-            />
-          </picture>
-        </div>
-        <div class="flex flex-col gap-1">
-          <span class="type-eyebrow text-[var(--text-muted)]">{leftLabel}</span>
-          <figcaption class="type-body m-0">{leftCaption}</figcaption>
-        </div>
-      </figure>
-
-      <figure class="m-0 flex flex-col gap-3">
-        <div class="-mx-4 overflow-hidden border-y border-[var(--border-default)] bg-[var(--bg-subtle)] md:mx-0 md:rounded-[var(--radius-sm)] md:border">
-          <picture>
-            <source media="(max-width: 767px)" srcset={rightMobileSrc} />
-            <img
-              src={rightDesktopSrc}
-              alt={rightCaption}
-              loading="lazy"
-              decoding="async"
-              class="aspect-[4/5] w-full object-cover md:aspect-[16/10]"
-            />
-          </picture>
-        </div>
-        <div class="flex flex-col gap-1">
-          <span class="type-eyebrow text-[var(--text-accent)]">{rightLabel}</span>
-          <figcaption class="type-body m-0">{rightCaption}</figcaption>
-        </div>
-      </figure>
+      {
+        panels.map((panel) => (
+          <figure class="m-0 flex flex-col gap-3">
+            <div class="-mx-4 overflow-hidden border-y border-[var(--border-default)] bg-[var(--bg-subtle)] md:mx-0 md:rounded-[var(--radius-sm)] md:border">
+              <picture>
+                <source media="(max-width: 767px)" srcset={panel.mobileSrc} />
+                <img
+                  src={panel.desktopSrc}
+                  alt={panel.caption[lang]}
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[4/5] w-full object-cover md:aspect-[16/10]"
+                />
+              </picture>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class:list={['type-eyebrow', panel.accent ? 'text-[var(--text-accent)]' : 'text-[var(--text-muted)]']}>
+                {panel.label[lang]}
+              </span>
+              <figcaption class="type-body m-0">{panel.caption[lang]}</figcaption>
+            </div>
+          </figure>
+        ))
+      }
     </div>
   </div>
 </section>

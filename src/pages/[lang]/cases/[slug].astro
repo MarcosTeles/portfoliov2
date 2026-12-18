@@ -87,14 +87,9 @@ const ui = getUi(lang);
               chapterId={block.chapterId}
               eyebrow={block.eyebrow?.[lang]}
               title={block.title[lang]}
-              leftLabel={block.leftLabel[lang]}
-              leftDesktopSrc={block.leftDesktopSrc}
-              leftMobileSrc={block.leftMobileSrc}
-              leftCaption={block.leftCaption[lang]}
-              rightLabel={block.rightLabel[lang]}
-              rightDesktopSrc={block.rightDesktopSrc}
-              rightMobileSrc={block.rightMobileSrc}
-              rightCaption={block.rightCaption[lang]}
+              subtitle={block.subtitle?.[lang]}
+              panels={block.panels}
+              lang={lang}
             />
           );
         }
@@ -120,6 +115,18 @@ const ui = getUi(lang);
               chapterId={block.chapterId}
               eyebrow={block.eyebrow[lang]}
               heading={block.heading[lang]}
+              midwayNote={
+                block.midwayNote
+                  ? {
+                      heading: block.midwayNote.heading[lang],
+                      paragraphs: block.midwayNote.paragraphs[lang],
+                      dsHeading: block.midwayNote.dsHeading?.[lang],
+                      dsBody: block.midwayNote.dsBody?.[lang],
+                      relatedPostSlug: block.midwayNote.relatedPostSlug,
+                      relatedPostLabel: block.midwayNote.relatedPostLabel?.[lang],
+                    }
+                  : undefined
+              }
               metrics={block.metrics.map((m) => ({ headline: m.headline[lang], body: m.body[lang] }))}
               reflection={block.reflection?.[lang]}
               lang={lang}

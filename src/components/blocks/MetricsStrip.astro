@@ -1,17 +1,31 @@
 ---
+import Icon from '../ui/Icon.astro';
 import { getUi, type Lang } from '../../i18n/ui';
+import { getPublishedCaseBySlug } from '../../config/releases';
+
+interface MidwayNoteProps {
+  heading: string;
+  paragraphs: string[];
+  dsHeading?: string;
+  dsBody?: string;
+  relatedPostSlug?: string;
+  relatedPostLabel?: string;
+}
 
 interface Props {
   chapterId?: string;
   eyebrow: string;
   heading: string;
+  midwayNote?: MidwayNoteProps;
   metrics: Array<{ headline: string; body: string }>;
   reflection?: string;
   lang: Lang;
 }
 
-const { chapterId, eyebrow, heading, metrics, reflection, lang } = Astro.props;
+const { chapterId, eyebrow, heading, midwayNote, metrics, reflection, lang } = Astro.props;
 const ui = getUi(lang);
+
+const relatedPost = midwayNote?.relatedPostSlug ? getPublishedCaseBySlug(midwayNote.relatedPostSlug) : undefined;
 ---
 
 <section id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-12 md:pt-14">
@@ -21,7 +35,36 @@ const ui = getUi(lang);
       <h2 class="type-h2 m-0">{heading}</h2>
     </div>
 
-    <div class="flex flex-col gap-6 md:col-span-8">
+    <div class="flex flex-col gap-8 md:col-span-8">
+      {
+        midwayNote && (
+          <div class="flex flex-col gap-4">
+            <h3 class="type-h3 m-0">{midwayNote.heading}</h3>
+            {midwayNote.paragraphs.map((p) => (
+              <p class="type-body m-0">{p}</p>
+            ))}
+
+            {(midwayNote.dsHeading || midwayNote.dsBody) && (
+              <div class="flex flex-col gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-4">
+                {midwayNote.dsHeading && <span class="type-tag text-[var(--text-primary)]">{midwayNote.dsHeading}</span>}
+                {midwayNote.dsBody && <p class="type-body m-0">{midwayNote.dsBody}</p>}
+                {relatedPost && midwayNote.relatedPostLabel && (
+                  <div class="pt-1">
+                    <a
+                      href={`/${lang}/cases/${relatedPost.slug}/`}
+                      class="type-ui inline-flex items-center gap-1.5 text-[var(--text-accent)] no-underline hover:underline"
+                    >
+                      <span>{midwayNote.relatedPostLabel}</span>
+                      <Icon name="arrow-right" size={16} />
+                    </a>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )
+      }
+
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
         {
           metrics.map((metric) => (

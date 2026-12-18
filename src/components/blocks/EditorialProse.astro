@@ -2,6 +2,13 @@
 import type { Lang } from '../../i18n/ui';
 import type { LocalizedText } from '../../data/cases';
 
+interface SubpointItem {
+  number?: string;
+  badge?: LocalizedText;
+  title: LocalizedText;
+  body: LocalizedText;
+}
+
 interface Props {
   chapterId?: string;
   eyebrow?: string;
@@ -9,7 +16,7 @@ interface Props {
   paragraphs: string[];
   findings?: Array<{ source: LocalizedText; text: LocalizedText }>;
   bridgeNote?: LocalizedText;
-  subpoints?: Array<{ title: LocalizedText; body: LocalizedText }>;
+  subpoints?: SubpointItem[];
   lang: Lang;
 }
 
@@ -45,7 +52,7 @@ const { chapterId, eyebrow, heading, paragraphs, findings, bridgeNote, subpoints
 
       {
         bridgeNote && (
-          <div class="border-l-2 border-[var(--border-accent)] pl-4 py-1">
+          <div class="border-l-2 border-[var(--border-accent)] py-1 pl-4">
             <p class="type-body m-0 font-medium text-[var(--text-primary)]">{bridgeNote[lang]}</p>
           </div>
         )
@@ -55,7 +62,21 @@ const { chapterId, eyebrow, heading, paragraphs, findings, bridgeNote, subpoints
         subpoints && subpoints.length > 0 && (
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {subpoints.map((sub) => (
-              <div class="flex flex-col gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-4">
+              <div class="flex flex-col gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5">
+                {(sub.number || sub.badge) && (
+                  <div class="flex items-center justify-between gap-2">
+                    {sub.number && (
+                      <span class="font-mono text-xs font-semibold tabular-nums tracking-[0.04em] text-[var(--text-muted)]">
+                        {sub.number}
+                      </span>
+                    )}
+                    {sub.badge && (
+                      <span class="rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--text-secondary)]">
+                        {sub.badge[lang]}
+                      </span>
+                    )}
+                  </div>
+                )}
                 <h3 class="type-h4 m-0">{sub.title[lang]}</h3>
                 <p class="type-body m-0">{sub.body[lang]}</p>
               </div>
