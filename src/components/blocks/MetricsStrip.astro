@@ -1,21 +1,46 @@
 ---
+import { getUi, type Lang } from '../../i18n/ui';
+
 interface Props {
   chapterId?: string;
-  items: Array<{ value: string; label: string }>;
+  eyebrow: string;
+  heading: string;
+  metrics: Array<{ headline: string; body: string }>;
+  reflection?: string;
+  lang: Lang;
 }
 
-const { chapterId, items } = Astro.props;
+const { chapterId, eyebrow, heading, metrics, reflection, lang } = Astro.props;
+const ui = getUi(lang);
 ---
 
-<section id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-8">
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-    {
-      items.map((metric) => (
-        <div class="flex flex-col gap-1 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
-          <span class="type-kpi text-[var(--text-accent)]">{metric.value}</span>
-          <span class="type-body">{metric.label}</span>
-        </div>
-      ))
-    }
+<section id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-12 md:pt-14">
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10">
+    <div class="flex flex-col gap-3 md:col-span-4">
+      <span class="type-eyebrow block">{eyebrow}</span>
+      <h2 class="type-h2 m-0">{heading}</h2>
+    </div>
+
+    <div class="flex flex-col gap-6 md:col-span-8">
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+        {
+          metrics.map((metric) => (
+            <div class="flex flex-col gap-1.5">
+              <span class="type-h4 tabular-nums m-0 text-[var(--text-primary)]">{metric.headline}</span>
+              <span class="type-body m-0">{metric.body}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      {
+        reflection && (
+          <div class="flex flex-col gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5">
+            <span class="type-tag uppercase text-[var(--text-muted)]">{ui.cases.reflectionLabel}</span>
+            <p class="type-body m-0">{reflection}</p>
+          </div>
+        )
+      }
+    </div>
   </div>
 </section>

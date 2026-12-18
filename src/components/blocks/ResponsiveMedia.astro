@@ -1,28 +1,117 @@
 ---
+import Icon from '../ui/Icon.astro';
+import { getUi, type Lang } from '../../i18n/ui';
+
 interface Props {
   chapterId?: string;
+  figLabel: string;
   desktopSrc: string;
   mobileSrc: string;
   alt: string;
-  caption?: string;
+  lang: Lang;
+  stageIndex: number;
 }
 
-const { chapterId, desktopSrc, mobileSrc, alt, caption } = Astro.props;
+const { chapterId, figLabel, desktopSrc, mobileSrc, alt, lang, stageIndex } = Astro.props;
+const ui = getUi(lang);
+const dialogId = `stage-lightbox-${stageIndex}`;
+const titleId = `stage-lightbox-title-${stageIndex}`;
 ---
 
-<figure id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-6 m-0">
-  {/* Mobile: 4:5 edge-to-edge full bleed without horizontal margins; Desktop: aligned 1040px container */}
-  <div class="-mx-4 overflow-hidden border-y border-[var(--border-default)] bg-[var(--bg-subtle)] md:mx-0 md:rounded-[var(--radius-lg)] md:border">
-    <picture>
-      <source media="(max-width: 767px)" srcset={mobileSrc} />
-      <img
-        src={desktopSrc}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        class="aspect-[4/5] w-full object-cover md:aspect-[16/10]"
-      />
-    </picture>
+<section id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-8 md:pt-10">
+  <div class="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 md:p-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <span class="type-tag">{figLabel}</span>
+      <button
+        type="button"
+        data-stage-open={dialogId}
+        class="type-tag inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-canvas)] px-3 py-1.5 text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
+      >
+        <span>{ui.cases.expandScreen}</span>
+        <Icon name="arrow-up-right" size={14} />
+      </button>
+    </div>
+
+    <button
+      type="button"
+      data-stage-open={dialogId}
+      aria-label={`${ui.cases.expandScreen}: ${figLabel}`}
+      class="group -mx-4 block w-[calc(100%+2rem)] cursor-pointer overflow-hidden border-y border-[var(--border-default)] bg-[var(--bg-subtle)] p-0 md:mx-0 md:w-full md:rounded-[var(--radius-sm)] md:border"
+    >
+      <picture>
+        <source media="(max-width: 767px)" srcset={mobileSrc} />
+        <img
+          src={desktopSrc}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          class="aspect-[4/5] w-full object-cover transition-transform duration-300 group-hover:scale-[1.01] md:aspect-[16/10]"
+        />
+      </picture>
+    </button>
   </div>
-  {caption && <figcaption class="type-tag mt-2 text-[var(--text-muted)]">{caption}</figcaption>}
-</figure>
+
+  <dialog
+    id={dialogId}
+    closedby="any"
+    aria-labelledby={titleId}
+    data-stage-dialog
+    class="stage-dialog m-auto w-[min(1040px,calc(100vw-2rem))] rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 text-[var(--text-primary)] shadow-2xl md:p-6"
+  >
+    <div class="flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-4">
+        <span id={titleId} class="type-tag text-[var(--text-primary)]">{figLabel}</span>
+        <button
+          type="button"
+          data-stage-close
+          aria-label={ui.cases.closeLightbox}
+          class="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+        >
+          <Icon name="close" size={18} />
+        </button>
+      </div>
+
+      <div class="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)]">
+        <picture>
+          <source media="(max-width: 767px)" srcset={mobileSrc} />
+          <img src={desktopSrc} alt={alt} class="max-h-[75svh] w-full object-contain" />
+        </picture>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  .stage-dialog::backdrop {
+    background: rgba(12, 10, 9, 0.72);
+    backdrop-filter: blur(4px);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-stage-open]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const id = trigger.dataset.stageOpen;
+      if (!id) return;
+      const dialog = document.getElementById(id) as HTMLDialogElement | null;
+      dialog?.showModal();
+    });
+  });
+
+  document.querySelectorAll<HTMLDialogElement>('[data-stage-dialog]').forEach((dialog) => {
+    dialog.querySelector('[data-stage-close]')?.addEventListener('click', () => dialog.close());
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const inside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!inside) dialog.close();
+      });
+    }
+  });
+</script>

@@ -8,6 +8,8 @@ import TradeoffCallout from '../../../components/blocks/TradeoffCallout.astro';
 import MetricsStrip from '../../../components/blocks/MetricsStrip.astro';
 import BeforeAfterCompare from '../../../components/blocks/BeforeAfterCompare.astro';
 import OptionalDivider from '../../../components/ui/OptionalDivider.astro';
+import Button from '../../../components/ui/Button.astro';
+import Icon from '../../../components/ui/Icon.astro';
 import { LANGUAGES, getUi, type Lang } from '../../../i18n/ui';
 import { getPublishedCases } from '../../../config/releases';
 import type { CaseItem } from '../../../data/cases';
@@ -15,19 +17,23 @@ import type { CaseItem } from '../../../data/cases';
 export function getStaticPaths() {
   const published = getPublishedCases();
   return LANGUAGES.flatMap((lang) =>
-    published.map((item) => ({
-      params: { lang, slug: item.slug },
-      props: { item },
-    }))
+    published.map((item, idx) => {
+      const nextCase = published.length > 1 ? published[(idx + 1) % published.length] : null;
+      return {
+        params: { lang, slug: item.slug },
+        props: { item, nextCase },
+      };
+    })
   );
 }
 
 interface Props {
   item: CaseItem;
+  nextCase: CaseItem | null;
 }
 
 const lang = (Astro.params.lang as Lang) || 'pt';
-const { item } = Astro.props;
+const { item, nextCase } = Astro.props;
 const ui = getUi(lang);
 ---
 
@@ -39,15 +45,28 @@ const ui = getUi(lang);
   showBack={true}
 >
   <article data-case-slug={item.slug}>
-    {/* Bloco 1: Abertura 2x3 (padding-top 12px na axis-container) */}
+    {/* Bloco 1: Faixa opcional + Abertura 2x3 aberta sem cards ou divisórias */}
     <CaseOpening item={item} lang={lang} />
 
-    {/* Submenu Sticky posicionado abaixo do TL;DR / Abertura */}
-    <StickyChapterBar chapters={item.chapters} lang={lang} />
+    {/* Barra horizontal limpa sticky com ponto azul ativo + tempo de leitura */}
+    <StickyChapterBar chapters={item.chapters} readingTime={item.readingTime?.[lang]} lang={lang} />
 
     {/* Composições Modulares (Blocos 2 a 6 + Divisória opcional) */}
     {
-      item.blocks.map((block) => {
+      item.blocks.map((block, idx) => {
+        if (block.type === 'stage') {
+          return (
+            <ResponsiveMedia
+              chapterId={block.chapterId}
+              figLabel={block.figLabel[lang]}
+              desktopSrc={block.desktopSrc}
+              mobileSrc={block.mobileSrc}
+              alt={block.alt[lang]}
+              lang={lang}
+              stageIndex={idx}
+            />
+          );
+        }
         if (block.type === 'prose') {
           return (
             <EditorialProse
@@ -55,18 +74,25 @@ const ui = getUi(lang);
               eyebrow={block.eyebrow?.[lang]}
               heading={block.heading[lang]}
               paragraphs={block.paragraphs[lang]}
+              subpoints={block.subpoints}
               lang={lang}
             />
           );
         }
-        if (block.type === 'media') {
+        if (block.type === 'compare') {
           return (
-            <ResponsiveMedia
+            <BeforeAfterCompare
               chapterId={block.chapterId}
-              desktopSrc={block.desktopSrc}
-              mobileSrc={block.mobileSrc}
-              alt={block.alt[lang]}
-              caption={block.caption?.[lang]}
+              eyebrow={block.eyebrow?.[lang]}
+              title={block.title[lang]}
+              leftLabel={block.leftLabel[lang]}
+              leftDesktopSrc={block.leftDesktopSrc}
+              leftMobileSrc={block.leftMobileSrc}
+              leftCaption={block.leftCaption[lang]}
+              rightLabel={block.rightLabel[lang]}
+              rightDesktopSrc={block.rightDesktopSrc}
+              rightMobileSrc={block.rightMobileSrc}
+              rightCaption={block.rightCaption[lang]}
             />
           );
         }
@@ -75,32 +101,26 @@ const ui = getUi(lang);
             <TradeoffCallout
               chapterId={block.chapterId}
               eyebrow={block.eyebrow[lang]}
-              title={block.title[lang]}
-              body={block.body[lang]}
+              heading={block.heading[lang]}
+              discardedTitle={block.discardedTitle[lang]}
+              discardedBody={block.discardedBody[lang]}
+              chosenTitle={block.chosenTitle[lang]}
+              chosenBody={block.chosenBody[lang]}
+              justification={block.justification[lang]}
+              steps={block.steps?.map((s) => s[lang])}
+              lang={lang}
             />
           );
         }
-        if (block.type === 'metrics') {
+        if (block.type === 'impact') {
           return (
             <MetricsStrip
               chapterId={block.chapterId}
-              items={block.items.map((m) => ({ value: m.value, label: m.label[lang] }))}
-            />
-          );
-        }
-        if (block.type === 'compare') {
-          return (
-            <BeforeAfterCompare
-              chapterId={block.chapterId}
-              title={block.title[lang]}
-              beforeLabel={ui.cases.beforeLabel}
-              afterLabel={ui.cases.afterLabel}
-              beforeDesktopSrc={block.beforeDesktopSrc}
-              beforeMobileSrc={block.beforeMobileSrc}
-              beforeCaption={block.beforeCaption[lang]}
-              afterDesktopSrc={block.afterDesktopSrc}
-              afterMobileSrc={block.afterMobileSrc}
-              afterCaption={block.afterCaption[lang]}
+              eyebrow={block.eyebrow[lang]}
+              heading={block.heading[lang]}
+              metrics={block.metrics.map((m) => ({ headline: m.headline[lang], body: m.body[lang] }))}
+              reflection={block.reflection?.[lang]}
+              lang={lang}
             />
           );
         }
@@ -113,6 +133,24 @@ const ui = getUi(lang);
         }
         return null;
       })
+    }
+
+    {/* Próxima peça (renderizada apenas quando houver >= 2 cases publicados) */}
+    {
+      nextCase && (
+        <section class="axis-container pt-12">
+          <div class="flex flex-col justify-between gap-4 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 md:flex-row md:items-center md:p-6">
+            <div class="flex flex-col gap-1">
+              <span class="type-tag uppercase text-[var(--text-muted)]">{ui.cases.nextPieceLabel}</span>
+              <p class="type-h4 m-0">{nextCase.title[lang]}</p>
+            </div>
+            <Button href={`/${lang}/cases/${nextCase.slug}/`} variant="primary" class="shrink-0">
+              <span>{ui.cases.continueCta}</span>
+              <Icon name="arrow-right" size={18} />
+            </Button>
+          </div>
+        </section>
+      )
     }
   </article>
 </BaseLayout>

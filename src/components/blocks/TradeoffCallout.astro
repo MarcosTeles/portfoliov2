@@ -1,18 +1,72 @@
 ---
+import { getUi, type Lang } from '../../i18n/ui';
+
 interface Props {
   chapterId?: string;
   eyebrow: string;
-  title: string;
-  body: string;
+  heading: string;
+  discardedTitle: string;
+  discardedBody: string;
+  chosenTitle: string;
+  chosenBody: string;
+  justification: string;
+  steps?: string[];
+  lang: Lang;
 }
 
-const { chapterId, eyebrow, title, body } = Astro.props;
+const {
+  chapterId,
+  eyebrow,
+  heading,
+  discardedTitle,
+  discardedBody,
+  chosenTitle,
+  chosenBody,
+  justification,
+  steps,
+  lang,
+} = Astro.props;
+
+const ui = getUi(lang);
 ---
 
-<section id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-8">
-  <div class="rounded-[var(--radius-sm)] border border-[var(--border-accent)] bg-[var(--bg-subtle)] p-6">
-    <span class="type-eyebrow block">{eyebrow}</span>
-    <h3 class="type-h4 m-0 mt-2">{title}</h3>
-    <p class="type-body m-0 mt-2">{body}</p>
+<section id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-12 md:pt-14">
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10">
+    <div class="flex flex-col gap-3 md:col-span-4">
+      <span class="type-eyebrow block">{eyebrow}</span>
+      <h2 class="type-h2 m-0">{heading}</h2>
+    </div>
+
+    <div class="flex flex-col gap-4 md:col-span-8">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="flex flex-col gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5">
+          <span class="type-tag uppercase text-[var(--text-muted)]">{ui.cases.optionDiscarded}</span>
+          <h3 class="type-h4 m-0">{discardedTitle}</h3>
+          <p class="type-body m-0">{discardedBody}</p>
+        </div>
+
+        <div class="flex flex-col gap-2 rounded-[var(--radius-sm)] border border-[var(--border-accent)] bg-[var(--bg-accent-soft)] p-5">
+          <span class="type-eyebrow">{ui.cases.optionChosen}</span>
+          <h3 class="type-h4 m-0">{chosenTitle}</h3>
+          <p class="type-body m-0">{chosenBody}</p>
+        </div>
+      </div>
+
+      <div class="rounded-[var(--radius-sm)] border-l-4 border-[var(--border-accent)] bg-[var(--bg-accent-soft)] p-4">
+        <p class="type-body m-0 font-medium text-[var(--text-primary)]">{justification}</p>
+      </div>
+
+      {
+        steps && steps.length > 0 && (
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {steps.map((step) => (
+              <div class="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-2.5">
+                <span class="type-tag">{step}</span>
+              </div>
+            ))}
+          </div>
+        )
+      }
+    </div>
   </div>
 </section>

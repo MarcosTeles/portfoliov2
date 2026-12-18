@@ -12,42 +12,54 @@ export interface ChapterMeta {
 
 export type CaseBlock =
   | {
+      type: 'stage';
+      chapterId?: string;
+      figLabel: LocalizedText;
+      desktopSrc: string;
+      mobileSrc: string;
+      alt: LocalizedText;
+    }
+  | {
       type: 'prose';
       chapterId?: string;
       eyebrow?: LocalizedText;
       heading: LocalizedText;
       paragraphs: Record<Lang, string[]>;
+      subpoints?: Array<{ title: LocalizedText; body: LocalizedText }>;
     }
   | {
-      type: 'media';
+      type: 'compare';
       chapterId?: string;
-      desktopSrc: string;
-      mobileSrc: string;
-      alt: LocalizedText;
-      caption?: LocalizedText;
+      eyebrow?: LocalizedText;
+      title: LocalizedText;
+      leftLabel: LocalizedText;
+      leftDesktopSrc: string;
+      leftMobileSrc: string;
+      leftCaption: LocalizedText;
+      rightLabel: LocalizedText;
+      rightDesktopSrc: string;
+      rightMobileSrc: string;
+      rightCaption: LocalizedText;
     }
   | {
       type: 'tradeoff';
       chapterId?: string;
       eyebrow: LocalizedText;
-      title: LocalizedText;
-      body: LocalizedText;
+      heading: LocalizedText;
+      discardedTitle: LocalizedText;
+      discardedBody: LocalizedText;
+      chosenTitle: LocalizedText;
+      chosenBody: LocalizedText;
+      justification: LocalizedText;
+      steps?: LocalizedText[];
     }
   | {
-      type: 'metrics';
+      type: 'impact';
       chapterId?: string;
-      items: Array<{ value: string; label: LocalizedText }>;
-    }
-  | {
-      type: 'compare';
-      chapterId?: string;
-      title: LocalizedText;
-      beforeDesktopSrc: string;
-      beforeMobileSrc: string;
-      beforeCaption: LocalizedText;
-      afterDesktopSrc: string;
-      afterMobileSrc: string;
-      afterCaption: LocalizedText;
+      eyebrow: LocalizedText;
+      heading: LocalizedText;
+      metrics: Array<{ headline: LocalizedText; body: LocalizedText }>;
+      reflection?: LocalizedText;
     }
   | {
       type: 'divider';
@@ -56,17 +68,20 @@ export type CaseBlock =
 export interface CaseItem {
   slug: string;
   published: boolean;
+  bannerLabel?: LocalizedText;
   eyebrow: LocalizedText;
   title: LocalizedText;
   summary: LocalizedText;
+  openingParagraphs: Record<Lang, string[]>;
+  metaSpecs: Array<{ label: LocalizedText; value: LocalizedText }>;
+  readingTime?: LocalizedText;
   coverDesktopSrc: string;
   coverMobileSrc: string;
   coverAlt: LocalizedText;
-  roleScope: Record<Lang, string[]>;
   decisionStrip: {
-    result: { headline: string; body: LocalizedText };
-    constraint: { headline: LocalizedText; body: LocalizedText };
-    decision: { headline: LocalizedText; body: LocalizedText };
+    result: LocalizedText;
+    constraint: LocalizedText;
+    decision: LocalizedText;
   };
   chapters: ChapterMeta[];
   blocks: CaseBlock[];
@@ -76,153 +91,228 @@ export const CASES: CaseItem[] = [
   {
     slug: 'onfly-preview',
     published: false,
+    bannerLabel: {
+      pt: 'ONFLY S.A. · B2B SAAS · GESTÃO DE VIAGENS CORPORATIVAS · 2023–2025',
+      en: 'ONFLY S.A. · B2B SAAS · CORPORATE TRAVEL MANAGEMENT · 2023–2025',
+    },
     eyebrow: {
-      pt: 'CASE STUDY · ONFLY · B2B SAAS (PREVIEW)',
-      en: 'CASE STUDY · ONFLY · B2B SAAS (PREVIEW)',
+      pt: 'ESTUDO DE CASO · PRODUÇÃO · B2B SAAS',
+      en: 'CASE STUDY · PRODUCTION · B2B SAAS',
     },
     title: {
-      pt: 'Redesenho do fluxo de cotação e governança de Design System',
-      en: 'Redesigning corporate booking flows and Design System governance',
+      pt: 'Redesign de viagens corporativas na Onfly: +22% em cotações sem perder governança',
+      en: 'Redesigning corporate travel at Onfly: +22% quotes without losing governance',
     },
     summary: {
-      pt: 'Estrutura modular preparada para o primeiro deploy incremental assim que a curadoria do case Onfly (MUX-3 / MUX-8) for concluída.',
-      en: 'Modular reading architecture prepared for Deploy 1 once the refactored Onfly case (MUX-3 / MUX-8) wraps up.',
+      pt: 'Na Onfly, o fluxo legado tinha alta carga cognitiva e preenchimento repetitivo. Liderei o redesign ponta a ponta elevando em 22% as cotações e reduzindo 4% os chamados offline.',
+      en: 'At Onfly, legacy booking flows caused high cognitive load and repetitive entry. I led the end-to-end redesign lifting quotes by 22% while cutting offline requests by 4%.',
+    },
+    openingParagraphs: {
+      pt: [
+        'Na Onfly, o fluxo legado de reservas tinha alta carga cognitiva e preenchimento repetitivo, levando viajantes a abandonar o autoatendimento e delegar pedidos ao suporte (CS).',
+        'Liderei o redesign ponta a ponta de Hotel, Aéreo e Carro junto ao PO, 4 desenvolvedores e time de biblioteca front-end — unindo governança corporativa e autonomia.',
+      ],
+      en: [
+        'Legacy booking flows forced repetitive manual input and high cognitive load, pushing corporate travelers away from self-service toward support mediation.',
+        'I led the end-to-end redesign across Air, Hotel, and Car flows alongside the PM, 4 engineers, and the UI library team — balancing policy control with speed.',
+      ],
+    },
+    metaSpecs: [
+      {
+        label: { pt: 'PAPEL', en: 'ROLE' },
+        value: { pt: 'Product Designer (End-to-end & Design System)', en: 'Product Designer (End-to-end & Design System)' },
+      },
+      {
+        label: { pt: 'ESCOPO', en: 'SCOPE' },
+        value: { pt: 'Fluxos de Hotel, Aéreo e Carro (Web & App)', en: 'Hotel, Air & Car Flows (Web & App)' },
+      },
+      {
+        label: { pt: 'TIME & JANELA', en: 'TEAM & TIMELINE' },
+        value: { pt: 'PO, 4 Devs, Front-end Library, Dados · 2023–2025', en: 'PM, 4 Engineers, Front-end Library, Data · 2023–2025' },
+      },
+    ],
+    readingTime: {
+      pt: 'LEITURA EXECUTIVA · ~3 MIN',
+      en: 'EXECUTIVE READ · ~3 MIN',
     },
     coverDesktopSrc: '/assets/placeholders/case-desktop-16x10.svg',
     coverMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
     coverAlt: {
-      pt: 'Prévia visual do template editorial em proporção 16:10 desktop e 4:5 mobile',
-      en: 'Editorial case study template preview in 16:10 desktop and 4:5 mobile aspect ratios',
-    },
-    roleScope: {
-      pt: ['Product Designer Sênior', 'B2B SaaS · Web & App', 'Maio 2023 – Maio 2025', 'Discovery, Arquitetura e Design System'],
-      en: ['Senior Product Designer', 'B2B SaaS · Web & App', 'May 2023 – May 2025', 'Discovery, Architecture & Design System'],
+      pt: 'Prévia visual do redesenho Onfly em proporção 16:10 desktop e 4:5 mobile',
+      en: 'Onfly redesign visual preview in 16:10 desktop and 4:5 mobile ratios',
     },
     decisionStrip: {
       result: {
-        headline: '+22% cotação',
-        body: {
-          pt: 'Aumento de cotações corporativas com queda de 4% em pedidos offline.',
-          en: 'Lift in corporate quote rate alongside a 4% drop in offline requests.',
-        },
+        pt: '+22% em cotações de reservas (crescimento direto de GMV) e -4% em chamados ao CS*.',
+        en: '+22% lift in booking quote rate (direct GMV driver) and -4% drop in CS requests*.',
       },
       constraint: {
-        headline: {
-          pt: 'Operação ativa B2B',
-          en: 'Live B2B Operations',
-        },
-        body: {
-          pt: 'Evolução incremental sem interromper emissões em contratos vigentes.',
-          en: 'Incremental rollout without disrupting active corporate travel bookings.',
-        },
+        pt: '100% das políticas e centros de custo preservados em 3 meses de migração gradual.',
+        en: '100% of travel policies and cost centers preserved over a 3-month phased rollout.',
       },
       decision: {
-        headline: {
-          pt: 'Fluxo guiado por política',
-          en: 'Policy-Guided Flow',
-        },
-        body: {
-          pt: 'Regras de alçada visíveis no ponto de escolha evitando retrabalho.',
-          en: 'Surfaced approval policies inline at selection to prevent rework.',
-        },
+        pt: 'Redesign estrutural (Opção B) no lugar de ajustes pontuais, unificando busca, listagem e checkout.',
+        en: 'Structural redesign (Option B) over local patches, unifying search, results, and checkout.',
       },
     },
     chapters: [
-      { id: 'contexto', label: { pt: '01 Contexto', en: '01 Context' } },
-      { id: 'decisoes', label: { pt: '02 Decisões', en: '02 Decisions' } },
-      { id: 'comparativo', label: { pt: '03 Comparativo', en: '03 Before/After' } },
-      { id: 'impacto', label: { pt: '04 Impacto', en: '04 Impact' } },
+      { id: 'abertura', label: { pt: '01 Abertura', en: '01 Opening' } },
+      { id: 'solucao', label: { pt: '02 Solução', en: '02 Solution' } },
+      { id: 'diagnostico', label: { pt: '03 Diagnóstico', en: '03 Diagnosis' } },
+      { id: 'telas', label: { pt: '04 Telas em Produção', en: '04 Production UI' } },
+      { id: 'decisao', label: { pt: '05 Decisão', en: '05 Decision' } },
+      { id: 'impacto', label: { pt: '06 Impacto', en: '06 Impact' } },
     ],
     blocks: [
       {
-        type: 'prose',
-        chapterId: 'contexto',
-        eyebrow: { pt: '01 · CONTEXTO E FRICÇÃO', en: '01 · CONTEXT & FRICTION' },
-        heading: {
-          pt: 'Reduzindo atrito na escolha corporativa',
-          en: 'Reducing friction in corporate travel booking',
+        type: 'stage',
+        chapterId: 'solucao',
+        figLabel: {
+          pt: 'FIG 01 · BUSCA OTIMIZADA EM PRODUÇÃO — AUTOCOMPLETE, SUGESTÕES E VIAGENS EM GRUPO',
+          en: 'FIG 01 · OPTIMIZED PRODUCTION SEARCH — AUTOCOMPLETE, SUGGESTIONS & GROUP BOOKING',
         },
-        paragraphs: {
-          pt: [
-            'Este template demonstra a composição dos 6 blocos modulares definidos na arquitetura V2 do Figma, alternando prosa concisa, métricas de negócio e comparações visuais.',
-            'No build de produção padrão (PUBLIC_SHOWCASE_PREVIEW=false), apenas cases com published: true são compilados no HTML estático final.',
-          ],
-          en: [
-            'This preview demonstrates the 6 modular editorial blocks defined in the V2 Figma architecture, combining crisp prose, business metrics, and responsive art-directed media.',
-            'In default production builds (PUBLIC_SHOWCASE_PREVIEW=false), only items with published: true are compiled into the static HTML output.',
-          ],
-        },
-      },
-      {
-        type: 'media',
         desktopSrc: '/assets/placeholders/case-desktop-16x10.svg',
         mobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
         alt: {
-          pt: 'Arte responsiva mostrando corte 16:10 no desktop e 4:5 colado nas laterais no mobile',
-          en: 'Responsive art direction displaying 16:10 on desktop and full-bleed 4:5 on mobile',
+          pt: 'Palco visual da busca otimizada na Onfly em produção',
+          en: 'Visual stage of the production Onfly search experience',
         },
-        caption: {
-          pt: 'No mobile (< 768px), o componente <picture> entrega a versão vertical 4:5 sem margens laterais.',
-          en: 'On mobile (< 768px), <picture> serves a dedicated edge-to-edge 4:5 portrait crop.',
+      },
+      {
+        type: 'prose',
+        chapterId: 'diagnostico',
+        eyebrow: { pt: '03 · DIAGNÓSTICO & JTBD', en: '03 · DIAGNOSIS & JTBD' },
+        heading: {
+          pt: 'Por que viajantes delegavam reservas ao suporte',
+          en: 'Why corporate travelers delegated bookings to support',
+        },
+        paragraphs: {
+          pt: [
+            'O cruzamento de sessões no Hotjar, chamados ao CS e uma Análise Heurística (Nielsen) apontou três quebras centrais: preenchimento manual repetitivo entre busca e checkout, excesso de ruído visual na comparação de tarifas e pouca clareza para iniciar viagens em grupo dentro da política.',
+          ],
+          en: [
+            'Cross-referencing Hotjar recordings, CS tickets, and Nielsen Heuristic Audits uncovered three core breakdowns: repetitive manual input between search and checkout, noisy fare cards, and unclear group booking flows.',
+          ],
+        },
+        subpoints: [
+          {
+            title: { pt: 'Job do viajante', en: 'Traveler Job' },
+            body: {
+              pt: '"Reservar rapidamente hotel, aéreo ou carro dentro da política da empresa, com o mínimo de esforço e sem retrabalho."',
+              en: '"Quickly book hotel, air, or car within company policy with minimal effort and zero rework."',
+            },
+          },
+          {
+            title: { pt: 'Job do gestor', en: 'Manager Job' },
+            body: {
+              pt: '"Avaliar e aprovar solicitações de viagem com transparência de preço e centro de custo, sem depender de intermediação do CS."',
+              en: '"Review and approve travel requests with transparent pricing and cost centers without CS mediation."',
+            },
+          },
+        ],
+      },
+      {
+        type: 'compare',
+        chapterId: 'telas',
+        eyebrow: { pt: '04 · PROVA VISUAL EM PRODUÇÃO · LISTAGEM & CHECKOUT', en: '04 · PRODUCTION VISUAL PROOF · RESULTS & CHECKOUT' },
+        title: {
+          pt: 'Do ruído visual à comparação clara e checkout sem retrabalho',
+          en: 'From visual noise to clear fare comparison and frictionless checkout',
+        },
+        leftLabel: { pt: 'ETAPA 02 · LISTAGEM CLARA', en: 'STEP 02 · CLEAR RESULTS' },
+        leftDesktopSrc: '/assets/placeholders/compare-before-16x10.svg',
+        leftMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
+        leftCaption: {
+          pt: 'Substituiu cards poluídos do legado por hierarquia enxuta que agrupa opções por preço e política corporativa.',
+          en: 'Replaced noisy legacy cards with scannable hierarchy grouping options by price and policy.',
+        },
+        rightLabel: { pt: 'ETAPA 03 · CHECKOUT PREPARADO', en: 'STEP 03 · STREAMLINED CHECKOUT' },
+        rightDesktopSrc: '/assets/placeholders/case-desktop-16x10.svg',
+        rightMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
+        rightCaption: {
+          pt: 'Eliminou preenchimento repetitivo: reaproveita viajantes informados na busca ou completa ali com autocomplete.',
+          en: 'Eliminated re-typing by carrying search traveler context straight into autocomplete checkout.',
         },
       },
       {
         type: 'tradeoff',
-        chapterId: 'decisoes',
-        eyebrow: { pt: '02 · TRADE-OFF REAL', en: '02 · REAL TRADE-OFF' },
-        title: {
-          pt: 'Por que priorizamos clareza de política no card antes do checkout',
-          en: 'Surfacing policy constraints before checkout instead of late validation',
+        chapterId: 'decisao',
+        eyebrow: { pt: '05 · DECISÃO & TRADE-OFF', en: '05 · DECISION & TRADE-OFF' },
+        heading: {
+          pt: 'Por que descartamos ajustes pontuais no legado',
+          en: 'Why we rejected piecemeal legacy patches',
         },
-        body: {
-          pt: 'Validar alçada apenas no fechamento aumentava solicitações offline por insegurança do viajante. Trazer o critério para a comparação reduziu desvios sem alongar a jornada.',
-          en: 'Deferring policy checks to checkout drove travelers to offline channels. Moving policy feedback inline eliminated guesswork without adding extra screens.',
+        discardedTitle: {
+          pt: 'Opção A · Otimizações pontuais',
+          en: 'Option A · Incremental patches',
         },
+        discardedBody: {
+          pt: 'Corrigir apenas gargalos isolados exigia menos esforço imediato, mas mantinha uma base fragmentada entre Hotel, Aéreo e Carro.',
+          en: 'Patching isolated steps took less effort upfront but left Hotel, Air, and Car fragmented.',
+        },
+        chosenTitle: {
+          pt: 'Opção B · Redesign estrutural + Design System',
+          en: 'Option B · Structural redesign + Design System',
+        },
+        chosenBody: {
+          pt: 'Reconstruir os 3 fluxos com componentes compartilhados junto aos 4 devs e front-end library entregou escala e consistência.',
+          en: 'Rebuilding all 3 flows on shared library components alongside 4 engineers delivered lasting scale.',
+        },
+        justification: {
+          pt: 'Trade-off assumido: trocamos velocidade de curto prazo por solidez de longo prazo, mitigando a curva de aprendizado com testes formativos e migração gradual de clientes.',
+          en: 'Chosen trade-off: traded short-term speed for long-term architectural consistency, de-risked via usability testing and phased rollout.',
+        },
+        steps: [
+          { pt: '01 · Busca autocomplete', en: '01 · Autocomplete search' },
+          { pt: '02 · Preço + política', en: '02 · Price + policy' },
+          { pt: '03 · Checkout pronto', en: '03 · Ready checkout' },
+        ],
       },
       {
-        type: 'compare',
-        chapterId: 'comparativo',
-        title: {
-          pt: 'Comparação estrutural (Bloco 6)',
-          en: 'Structural before & after comparison (Block 6)',
-        },
-        beforeDesktopSrc: '/assets/placeholders/compare-before-16x10.svg',
-        beforeMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
-        beforeCaption: {
-          pt: 'Antes: critérios dispersos e dependência de suporte offline.',
-          en: 'Before: fragmented policy rules triggering offline support requests.',
-        },
-        afterDesktopSrc: '/assets/placeholders/case-desktop-16x10.svg',
-        afterMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
-        afterCaption: {
-          pt: 'Depois: escolha guiada com hierarquia clara e estados consistentes.',
-          en: 'After: guided selection with explicit states and accessible hierarchy.',
-        },
-      },
-      { type: 'divider' },
-      {
-        type: 'metrics',
+        type: 'impact',
         chapterId: 'impacto',
-        items: [
+        eyebrow: { pt: '06 · IMPACTO & REFLEXÃO', en: '06 · IMPACT & REFLECTION' },
+        heading: {
+          pt: 'Resultados em 3 meses de migração gradual',
+          en: 'Outcomes across 3 months of phased rollout',
+        },
+        metrics: [
           {
-            value: '+22%',
-            label: { pt: 'Taxa de cotação corporativa', en: 'Corporate quote conversion lift' },
+            headline: { pt: '+22% em cotações', en: '+22% quote rate' },
+            body: {
+              pt: 'Aumento direto de GMV mantendo a taxa de conversão estável.',
+              en: 'Direct GMV growth while holding overall conversion stable.',
+            },
           },
           {
-            value: '-4%',
-            label: { pt: 'Requisições offline nos 3 primeiros meses', en: 'Offline requests in first 3 months' },
+            headline: { pt: '-4% chamados ao CS*', en: '-4% CS tickets*' },
+            body: {
+              pt: 'Maior autonomia no autoatendimento (*agregado ao suporte geral).',
+              en: 'Higher self-service autonomy (*aggregated support queue).',
+            },
           },
           {
-            value: '2×',
-            label: { pt: 'Consistência web & app via Design System', en: 'Shared Design System parity across web & app' },
+            headline: { pt: 'Design System único', en: 'Unified Design System' },
+            body: {
+              pt: 'Componentes de busca, tarifa e checkout unificados nos 3 fluxos.',
+              en: 'Search, fare, and checkout components shared across all 3 flows.',
+            },
           },
         ],
+        reflection: {
+          pt: 'Em viagens em grupo, uma regra de negócio oculta filtrava participantes pelo centro de custo do criador e gerou confusão no checkout. Hoje, eu tornaria essa restrição visível já na abertura da busca.',
+          en: 'In group travel, a hidden cost-center filter caused friction at checkout. Looking back, I would surface that rule right at search initiation.',
+        },
       },
     ],
   },
   {
     slug: 'fintech-reconciliacao-preview',
     published: false,
+    bannerLabel: {
+      pt: 'GHOST CASE ANTI-NDA · FINTECH B2B · CONCILIAÇÃO BANCÁRIA',
+      en: 'ANTI-NDA GHOST CASE · B2B FINTECH · BANK RECONCILIATION',
+    },
     eyebrow: {
       pt: 'GHOST CASE ANTI-NDA · FINTECH B2B (PREVIEW)',
       en: 'ANTI-NDA GHOST CASE · B2B FINTECH (PREVIEW)',
@@ -235,37 +325,39 @@ export const CASES: CaseItem[] = [
       pt: 'Estudo conceitual B2B demonstrando ergonomia cognitiva em tabelas densas, revisão em 1 clique e trilha auditável.',
       en: 'Conceptual B2B study showcasing high-density table ergonomics, single-keystroke exception review, and audit trails.',
     },
+    openingParagraphs: {
+      pt: [
+        'Operações financeiras B2B exigem confrontar dezenas de divergências sem margem para erro silencioso ou fadiga cognitiva.',
+        'Este estudo estrutura uma fila em dois níveis de criticidade com pré-análise por IA explicável e controle humano total.',
+      ],
+      en: [
+        'B2B treasury teams reconcile dense discrepancies where silent automation errors break audit trust.',
+        'This study structures a dual-tier review queue pairing explainable AI suggestions with mandatory human sign-off.',
+      ],
+    },
+    metaSpecs: [
+      { label: { pt: 'TIPO', en: 'FORMAT' }, value: { pt: 'Ghost Case Anti-NDA', en: 'Anti-NDA Ghost Case' } },
+      { label: { pt: 'FOCO', en: 'FOCUS' }, value: { pt: 'Ergonomia Cognitiva & IA', en: 'Cognitive Ergonomics & AI UX' } },
+    ],
+    readingTime: { pt: 'LEITURA EXECUTIVA · ~2 MIN', en: 'EXECUTIVE READ · ~2 MIN' },
     coverDesktopSrc: '/assets/placeholders/case-desktop-16x10.svg',
     coverMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
     coverAlt: {
       pt: 'Prévia de interface FinTech B2B em modo tabular',
       en: 'Preview of B2B FinTech reconciliation table interface',
     },
-    roleScope: {
-      pt: ['Ghost Case Anti-NDA', 'Arquitetura B2B & IA', 'Estudo autoral'],
-      en: ['Anti-NDA Ghost Case', 'B2B Architecture & AI UX', 'Self-initiated study'],
-    },
     decisionStrip: {
       result: {
-        headline: '< 15s / item',
-        body: {
-          pt: 'Fluxo desenhado para conferência ágil com rede de segurança.',
-          en: 'Keyboard-first review flow backed by 3-tier undo safety.',
-        },
+        pt: 'Fluxo desenhado para conferência ágil (< 15s por item) com rede de segurança em 3 camadas.',
+        en: 'Keyboard-first review flow (< 15s/item) backed by 3-tier undo safety.',
       },
       constraint: {
-        headline: { pt: 'Risco financeiro alto', en: 'Zero room for silent error' },
-        body: {
-          pt: 'Automação cega reduz confiança contábil em divergências reais.',
-          en: 'Blind automation breaks trust when discrepancies carry audit risk.',
-        },
+        pt: 'Automação cega sem explicabilidade destrói confiança contábil em divergências reais.',
+        en: 'Blind automation erodes financial trust when discrepancies carry audit risk.',
       },
       decision: {
-        headline: { pt: '2 tiers de criticidade', en: '2 criticality tiers' },
-        body: {
-          pt: 'Separar conciliações previsíveis de exceções críticas com IA explicável.',
-          en: 'Isolating batch quick-matches from critical exceptions with explainable AI.',
-        },
+        pt: 'Separar conciliações previsíveis em lote das exceções críticas com Human-in-the-Loop.',
+        en: 'Separating batch quick-matches from critical exceptions with Human-in-the-Loop AI.',
       },
     },
     chapters: [{ id: 'visao', label: { pt: '01 Arquitetura', en: '01 Architecture' } }],
@@ -273,9 +365,10 @@ export const CASES: CaseItem[] = [
       {
         type: 'prose',
         chapterId: 'visao',
+        eyebrow: { pt: '01 · ARQUITETURA', en: '01 · ARCHITECTURE' },
         heading: { pt: 'Separação por nível de criticidade', en: 'Separating queues by criticality' },
         paragraphs: {
-          pt: ['Peça reservada para a Onda 1 do portfólio após validação do conteúdo final.'],
+          pt: ['Peça reservada para a Onda 1 do portfólio assim que os ativos visuais finais forem exportados.'],
           en: ['Reserved for Wave 1 publication once visual assets are exported.'],
         },
       },
@@ -284,6 +377,10 @@ export const CASES: CaseItem[] = [
   {
     slug: 'design-system-learnings-preview',
     published: false,
+    bannerLabel: {
+      pt: 'ARTIGO TÉCNICO · DESIGN SYSTEMS & TOKENS SEMÂNTICOS',
+      en: 'TECHNICAL ESSAY · DESIGN SYSTEMS & SEMANTIC TOKENS',
+    },
     eyebrow: {
       pt: 'POST CRÍTICO · DESIGN SYSTEMS (PREVIEW)',
       en: 'ESSAY · DESIGN SYSTEMS (PREVIEW)',
@@ -296,28 +393,37 @@ export const CASES: CaseItem[] = [
       pt: 'Quando tokens semânticos aceleram Engenharia e quando abstrações precoces travam entregas.',
       en: 'Where semantic tokens accelerate Engineering and where premature abstraction slows delivery.',
     },
+    openingParagraphs: {
+      pt: [
+        'Criar biblioteca no Figma é rápido; difícil é manter paridade com o código quando várias squads entregam em paralelo.',
+      ],
+      en: [
+        'Building a Figma library is fast; keeping parity with production code across multiple squads is the real craft.',
+      ],
+    },
+    metaSpecs: [
+      { label: { pt: 'FORMATO', en: 'FORMAT' }, value: { pt: 'Artigo técnico', en: 'Technical Essay' } },
+      { label: { pt: 'PILAR', en: 'PILLAR' }, value: { pt: 'Governança & Tokens', en: 'Governance & Tokens' } },
+    ],
+    readingTime: { pt: 'LEITURA RÁPIDA · ~2 MIN', en: 'QUICK READ · ~2 MIN' },
     coverDesktopSrc: '/assets/placeholders/compare-before-16x10.svg',
     coverMobileSrc: '/assets/placeholders/case-mobile-4x5.svg',
     coverAlt: {
       pt: 'Diagrama ilustrativo de arquitetura de Design Tokens',
       en: 'Illustrative diagram of Design Token architecture',
     },
-    roleScope: {
-      pt: ['Artigo técnico', 'Governança & Tokens', 'Ponte Design–Engenharia'],
-      en: ['Technical Essay', 'Governance & Tokens', 'Design–Engineering Bridge'],
-    },
     decisionStrip: {
       result: {
-        headline: 'Zero atrito',
-        body: { pt: 'Paridade 1:1 entre Figma Variables e CSS custom properties.', en: '1:1 parity between Figma Variables and CSS custom properties.' },
+        pt: 'Paridade 1:1 entre Figma Variables e CSS custom properties sem traduções manuais.',
+        en: '1:1 parity between Figma Variables and CSS custom properties.',
       },
       constraint: {
-        headline: { pt: '3+ squads paralelas', en: '3+ parallel squads' },
-        body: { pt: 'Componentes soltos divergiam rapidamente em estados de erro.', en: 'Ad-hoc components quickly diverged across error and focus states.' },
+        pt: 'Três ou mais squads paralelas divergiam rapidamente em estados de erro e foco.',
+        en: 'Three or more parallel squads quickly diverged on focus and error states.',
       },
       decision: {
-        headline: { pt: 'Semântica antes de tema', en: 'Semantics before themes' },
-        body: { pt: 'Nomear tokens por função e não por cor literal.', en: 'Naming tokens by UI intent rather than literal palette values.' },
+        pt: 'Nomear tokens sempre por intenção semântica na interface antes de temas.',
+        en: 'Naming tokens by UI intent rather than literal palette hues.',
       },
     },
     chapters: [{ id: 'tese', label: { pt: '01 Tese', en: '01 Thesis' } }],
@@ -325,9 +431,10 @@ export const CASES: CaseItem[] = [
       {
         type: 'prose',
         chapterId: 'tese',
+        eyebrow: { pt: '01 · CONTRATO DESIGN–CÓDIGO', en: '01 · DESIGN–CODE CONTRACT' },
         heading: { pt: 'Tokens como contrato entre Figma e código', en: 'Tokens as a shared contract' },
         paragraphs: {
-          pt: ['Este post curto ativa automaticamente o botão "Ver todos os cases" por atingir 3 itens publicados no modo preview.'],
+          pt: ['Este post curto demonstra a terceira peça necessária para ativar a página "Ver todos os cases" no modo preview.'],
           en: ['This third item demonstrates the automatic >= 3 published threshold for the "View all case studies" route.'],
         },
       },

@@ -1,5 +1,5 @@
 ---
-export type IconName = 'menu' | 'close' | 'sun' | 'moon' | 'arrow-left' | 'arrow-right' | 'chevron-left' | 'chevron-right' | 'pause' | 'play' | 'lock';
+export type IconName = 'menu' | 'close' | 'sun' | 'moon' | 'arrow-left' | 'arrow-right' | 'arrow-up-right' | 'chevron-left' | 'chevron-right' | 'pause' | 'play' | 'lock';
 
 interface Props {
   name: IconName;
@@ -72,6 +72,14 @@ const { name, size = 20, class: className = '' } = Astro.props;
       <>
         <path d="M5 12H19" />
         <path d="M13 6L19 12L13 18" />
+      </>
+    )
+  }
+  {
+    name === 'arrow-up-right' && (
+      <>
+        <path d="M7 17L17 7" />
+        <path d="M7 7H17V17" />
       </>
     )
   }

@@ -4,35 +4,39 @@ import { getUi, type Lang } from '../../i18n/ui';
 
 interface Props {
   chapters: ChapterMeta[];
+  readingTime?: string;
   lang: Lang;
 }
 
-const { chapters, lang } = Astro.props;
+const { chapters, readingTime, lang } = Astro.props;
 const ui = getUi(lang);
 ---
 
 {
   chapters.length > 0 && (
-    <div class="sticky top-[64px] z-20 mt-6 bg-[var(--bg-canvas)]/95 py-3 backdrop-blur-sm md:top-[72px]">
-      <div class="axis-container">
+    <div class="sticky top-[64px] z-20 mt-8 border-y border-[var(--border-default)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm md:top-[72px]">
+      <div class="axis-container flex items-center justify-between gap-4">
         <nav
           data-scrollspy-nav
           aria-label={ui.cases.chaptersNavLabel}
-          class="scrollspy-nav inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-[var(--radius-pill)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-1.5"
+          class="scrollspy-nav flex flex-1 items-center gap-5 overflow-x-auto py-3"
         >
           {chapters.map((chapter, idx) => (
             <a
               href={`#${chapter.id}`}
               aria-current={idx === 0 ? 'true' : 'false'}
               class:list={[
-                'scrollspy-link type-tag shrink-0 rounded-[var(--radius-pill)] px-3 py-1.5 no-underline transition-colors',
+                'scrollspy-link type-tag inline-flex shrink-0 items-center gap-2 no-underline transition-colors',
                 idx === 0 && 'target-current',
               ]}
             >
-              {chapter.label[lang]}
+              <span class="scrollspy-dot h-1.5 w-1.5 rounded-full bg-[var(--border-accent)]" aria-hidden="true" />
+              <span>{chapter.label[lang]}</span>
             </a>
           ))}
         </nav>
+
+        {readingTime && <span class="type-tag hidden shrink-0 md:inline-block">{readingTime}</span>}
       </div>
     </div>
   )
@@ -46,7 +50,12 @@ const ui = getUi(lang);
 
   .scrollspy-link {
     color: var(--text-muted);
-    background: transparent;
+  }
+
+  .scrollspy-dot {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.15s ease, transform 0.15s ease;
   }
 
   .scrollspy-link:hover {
@@ -54,8 +63,12 @@ const ui = getUi(lang);
   }
 
   .scrollspy-link:is(:target-current, .target-current) {
-    background: var(--bg-inverse);
-    color: var(--text-inverse);
+    color: var(--text-primary);
+  }
+
+  .scrollspy-link:is(:target-current, .target-current) .scrollspy-dot {
+    opacity: 1;
+    transform: scale(1);
   }
 </style>
 
@@ -94,7 +107,7 @@ const ui = getUi(lang);
               }
             });
           },
-          { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+          { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
         );
         sections.forEach((sec) => observer.observe(sec));
       }

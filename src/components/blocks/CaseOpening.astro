@@ -1,7 +1,6 @@
 ---
 import type { CaseItem } from '../../data/cases';
 import { getUi, type Lang } from '../../i18n/ui';
-import DecisionCard from '../ui/DecisionCard.astro';
 
 interface Props {
   item: CaseItem;
@@ -13,43 +12,54 @@ const ui = getUi(lang);
 const { result, constraint, decision } = item.decisionStrip;
 ---
 
-<section class="axis-container pt-3">
-  {/* Row 1: 2 Columns (Title + Lead | Context & Role) — Open editorial layout, no outer card or dividers */}
-  <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8">
-    <div class="flex flex-col gap-3 md:col-span-8">
+{
+  item.bannerLabel && (
+    <div class="w-full bg-[var(--bg-accent-soft)] py-10 text-center md:py-14">
+      <div class="axis-container">
+        <span class="type-eyebrow">{item.bannerLabel[lang]}</span>
+      </div>
+    </div>
+  )
+}
+
+<section id="abertura" tabindex="-1" class="axis-container scroll-mt-24 pt-3 md:pt-4">
+  {/* Linha 1: 2 colunas abertas (Título + 2 parágrafos | Papel / Escopo / Time & Janela) */}
+  <div class="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
+    <div class="flex flex-col gap-4 md:col-span-8">
       <span class="type-eyebrow">{item.eyebrow[lang]}</span>
       <h1 class="type-display m-0">{item.title[lang]}</h1>
-      <p class="type-lead m-0">{item.summary[lang]}</p>
+      <div class="flex flex-col gap-3">
+        {item.openingParagraphs[lang].map((paragraph) => <p class="type-lead m-0">{paragraph}</p>)}
+      </div>
     </div>
 
-    <aside class="flex flex-col gap-2 pt-1 md:col-span-4">
-      <span class="type-eyebrow text-[var(--text-muted)]">{ui.cases.roleContextLabel}</span>
-      <ul class="m-0 flex list-none flex-col gap-1.5 p-0">
-        {item.roleScope[lang].map((line) => <li class="type-body">{line}</li>)}
-      </ul>
+    <aside class="flex flex-col gap-5 md:col-span-4">
+      {
+        item.metaSpecs.map((spec) => (
+          <div class="flex flex-col gap-1">
+            <span class="type-tag">{spec.label[lang]}</span>
+            <p class="type-body m-0 font-semibold text-[var(--text-primary)]">{spec.value[lang]}</p>
+          </div>
+        ))
+      }
     </aside>
   </div>
 
-  {/* Row 2: 3 Columns (Resultado + Restrição + Decisão) */}
-  <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-    <DecisionCard
-      eyebrow={ui.cases.resultLabel}
-      headline={result.headline}
-      body={result.body[lang]}
-      emphasis="accent"
-      kpiStyle={true}
-    />
-    <DecisionCard
-      eyebrow={ui.cases.constraintLabel}
-      headline={constraint.headline[lang]}
-      body={constraint.body[lang]}
-      emphasis="neutral"
-    />
-    <DecisionCard
-      eyebrow={ui.cases.decisionLabel}
-      headline={decision.headline[lang]}
-      body={decision.body[lang]}
-      emphasis="accent"
-    />
+  {/* Linha 2: 3 colunas abertas em texto corrido (sem cards ou divisórias) */}
+  <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+    <div class="flex flex-col gap-1.5">
+      <span class="type-tag uppercase text-[var(--text-muted)]">{ui.cases.resultLabel}</span>
+      <p class="type-body m-0">{result[lang]}</p>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="type-tag uppercase text-[var(--text-muted)]">{ui.cases.constraintLabel}</span>
+      <p class="type-body m-0">{constraint[lang]}</p>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="type-tag uppercase text-[var(--text-muted)]">{ui.cases.decisionLabel}</span>
+      <p class="type-body m-0">{decision[lang]}</p>
+    </div>
   </div>
 </section>

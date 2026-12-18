@@ -1,21 +1,43 @@
 ---
 import type { Lang } from '../../i18n/ui';
+import type { LocalizedText } from '../../data/cases';
 
 interface Props {
   chapterId?: string;
   eyebrow?: string;
   heading: string;
   paragraphs: string[];
-  lang?: Lang;
+  subpoints?: Array<{ title: LocalizedText; body: LocalizedText }>;
+  lang: Lang;
 }
 
-const { chapterId, eyebrow, heading, paragraphs } = Astro.props;
+const { chapterId, eyebrow, heading, paragraphs, subpoints, lang } = Astro.props;
 ---
 
-<section id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-8">
-  <div class="max-w-[68ch] space-y-3">
-    {eyebrow && <span class="type-eyebrow block">{eyebrow}</span>}
-    <h2 class="type-h2 m-0">{heading}</h2>
-    {paragraphs.map((paragraph) => <p class="type-body m-0">{paragraph}</p>)}
+<section id={chapterId} tabindex={chapterId ? -1 : undefined} class="axis-container scroll-mt-36 pt-12 md:pt-14">
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10">
+    <div class="flex flex-col gap-3 md:col-span-4">
+      {eyebrow && <span class="type-eyebrow block">{eyebrow}</span>}
+      <h2 class="type-h2 m-0">{heading}</h2>
+    </div>
+
+    <div class="flex flex-col gap-6 md:col-span-8">
+      <div class="flex flex-col gap-4">
+        {paragraphs.map((paragraph) => <p class="type-body m-0">{paragraph}</p>)}
+      </div>
+
+      {
+        subpoints && subpoints.length > 0 && (
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            {subpoints.map((sub) => (
+              <div class="flex flex-col gap-1.5">
+                <h3 class="type-h4 m-0">{sub.title[lang]}</h3>
+                <p class="type-body m-0">{sub.body[lang]}</p>
+              </div>
+            ))}
+          </div>
+        )
+      }
+    </div>
   </div>
 </section>
