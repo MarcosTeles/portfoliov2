@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/ui/Button.astro';
-import Icon from '../../components/ui/Icon.astro';
 import { LANGUAGES, getUi, type Lang } from '../../i18n/ui';
 import { getResumeData } from '../../data/resume';
 import { getPublishedCaseBySlug } from '../../config/releases';
@@ -79,17 +78,30 @@ function getAttachedCases(slugs?: string[]) {
                 </ul>
 
                 {attachedCases.length > 0 && (
-                  <div class="no-print mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--border-default)] pt-4">
-                    <span class="type-tag">{ui.resume.attachedCasesLabel}</span>
-                    {attachedCases.map((cs) => (
-                      <a
-                        href={`/${lang}/cases/${cs.slug}/`}
-                        class="type-tag inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] border border-[var(--border-accent)] bg-[var(--bg-accent-soft)] px-3 py-1 text-[var(--text-accent)] no-underline hover:underline"
-                      >
-                        <span>{cs.title[lang]}</span>
-                        <Icon name="arrow-right" size={14} />
-                      </a>
-                    ))}
+                  <div class="no-print mt-5 space-y-2.5 border-t border-[var(--border-default)] pt-4">
+                    <span class="type-tag block">{ui.resume.attachedCasesLabel}</span>
+                    <div class="flex flex-wrap gap-3">
+                      {attachedCases.map((cs) => (
+                        <a
+                          href={`/${lang}/cases/${cs.slug}/`}
+                          aria-label={cs.title[lang]}
+                          class="group relative block aspect-[16/10] w-[220px] overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] transition-colors hover:border-[var(--border-accent)]"
+                        >
+                          <img
+                            src={cs.coverDesktopSrc}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                          />
+                          <div class="resume-case-overlay absolute inset-0 flex items-end bg-[#0c0a09]/80 p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                            <span class="type-tag line-clamp-3 font-sans font-semibold text-[#fafaf9]">
+                              {cs.title[lang]}
+                            </span>
+                          </div>
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 )}
               </section>
@@ -144,6 +156,15 @@ function getAttachedCases(slugs?: string[]) {
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  @media (hover: none) {
+    .resume-case-overlay {
+      opacity: 1;
+      background: linear-gradient(to top, rgba(12, 10, 9, 0.88), rgba(12, 10, 9, 0.2));
+    }
+  }
+</style>
 
 <script>
   import { trackResumePdfDownloaded } from '../../lib/analytics';
